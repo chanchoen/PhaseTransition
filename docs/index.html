@@ -69,7 +69,7 @@
       <h2 id="demo-title">Demo</h2>
     </div>
     <div class="teaser teaser--video" data-teaser data-video-download="">
-      <video src="assets/video/demo_video.mp4" poster="assets/img/demo_poster.webp" width="1072" height="720" controls muted loop playsinline preload="metadata" aria-label="Demo video"></video>
+      <video src="assets/video/demo_video.mp4" poster="assets/img/demo_poster.webp" width="1284" height="720" controls muted loop playsinline preload="metadata" aria-label="Demo video"></video>
     </div>
     <p class="teaser__links" data-teaser-links hidden>
       <a href="#" data-teaser-download>Download the video</a>
@@ -85,7 +85,7 @@
           <dd><span class="bench__bar" aria-hidden="true"></span><span class="bench__time">76.4 s</span></dd>
         </div>
         <div class="bench__row" style="--share: 1">
-          <dt><span class="bench__name">Splats</span><span class="bench__detail">depth estimation, initialization, 5,000 iterations</span></dt>
+          <dt><span class="bench__name">Gaussian Splatting</span><span class="bench__detail">depth estimation, initialization, 5,000 iterations</span></dt>
           <dd><span class="bench__bar" aria-hidden="true"></span><span class="bench__time">80.5 s</span></dd>
         </div>
       </dl>
@@ -95,7 +95,7 @@
         <div><dt>SSIM</dt><dd>0.860</dd></div>
         <div><dt>Gaussians</dt><dd>749,997</dd></div>
       </dl>
-      <p class="bench__note">Version 0.2.0 on Windows 11 (RTX 4070 Laptop 8 GB · Ryzen 9 7945HX · 32 GB), from the photos alone, without app startup. Pose Solve is the app's own structure from motion: SIFT features, matching and the mapper with its bundle adjustment run as Vulkan compute, pair verification on the CPU. Splats is loading the photos at a long side of 800 px, depth estimation, initialization, optimization at Standard quality and the held-out check; every 8th photo is held out (24 views). Dataset: <a href="https://jonbarron.info/mipnerf360/">Mip-NeRF 360</a> (Barron et al., CVPR 2022).</p>
+      <p class="bench__note">Version 0.2.0 on Windows 11 (RTX 4070 Laptop 8 GB · Ryzen 9 7945HX · 32 GB), from the photos alone, without app startup. Pose Solve is the app's own structure from motion: SIFT features, matching and the mapper with its bundle adjustment run as Vulkan compute, pair verification on the CPU. Gaussian Splatting is loading the photos at a long side of 800 px, depth estimation, initialization, optimization at Standard quality and the held-out check; every 8th photo is held out (24 views). Dataset: <a href="https://jonbarron.info/mipnerf360/">Mip-NeRF 360</a> (Barron et al., CVPR 2022).</p>
     </div>
   </section>
 
@@ -112,13 +112,13 @@
   <section class="section" id="reconstruction" aria-labelledby="reconstruction-title">
     <article class="part">
       <figure class="media media--16x10">
-        <img src="assets/img/reconstruction.webp" alt="The Splats step optimizing a kitchen scene, with the training views below the viewport" width="1600" height="1000" loading="lazy" decoding="async">
+        <img src="assets/img/reconstruction.webp" alt="The Reconstruction stage after a run on a kitchen scene: the splats seen from a capture camera, the capture's frames below and each step's results on the right" width="1600" height="1000" loading="lazy" decoding="async">
       </figure>
       <div class="part__text">
         <p class="part__index">01</p>
         <h2 id="reconstruction-title">Reconstruction</h2>
         <p>Start from a video, a set of photos or an E57 scan. Camera poses are solved on the GPU, and the scene is reconstructed with Gaussian Splatting.</p>
-        <ul class="part__stages" aria-label="Stages"><li>Capture</li><li>Splats</li></ul>
+        <ul class="part__stages" aria-label="Steps"><li>Pose Solve</li><li>Estimate Depth</li><li>Optimize Gaussians</li></ul>
       </div>
     </article>
   </section>
@@ -126,21 +126,21 @@
   <section class="section" id="scene-graph" aria-labelledby="scene-graph-title">
     <article class="part part--flip">
       <figure class="media media--16x10">
-        <img src="assets/img/scene_graph.webp" alt="The Graph Build step showing the kitchen's objects and the relations inferred between them" width="1600" height="1000" loading="lazy" decoding="async">
+        <img src="assets/img/scene_graph.webp" alt="The Relation Graph stage on the kitchen scene: the objects painted in the viewport and the relations inferred between them listed below" width="1600" height="1000" loading="lazy" decoding="async">
       </figure>
       <div class="part__text">
         <p class="part__index">02</p>
         <h2 id="scene-graph-title">Scene Graph</h2>
         <p>Describe the objects you want to find in a text prompt. They are detected in the captured images and placed on the reconstruction as 3D objects, grouped by room. A language model running locally then proposes how the objects relate to each other, such as support, containment and articulation.</p>
-        <ul class="part__stages" aria-label="Stages"><li>Instances</li><li>Graph Build</li></ul>
+        <ul class="part__stages" aria-label="Stages"><li>Spatial Graph</li><li>Relation Graph</li></ul>
       </div>
     </article>
   </section>
 
   <section class="section" id="simulation" aria-labelledby="simulation-title">
     <article class="part">
-      <figure class="media" data-video="" data-poster="">
-        <div class="placeholder"><span class="placeholder__label">Simulation</span><span class="placeholder__note">Clip coming soon</span></div>
+      <figure class="media media--16x10">
+        <img src="assets/img/simulation.webp" alt="Physics mode on the kitchen scene: each object's collider filled and outlined with its center of mass, and the physics scene's bodies and joints counted on the right" width="1600" height="1000" loading="lazy" decoding="async">
       </figure>
       <div class="part__text">
         <p class="part__index">03</p>
