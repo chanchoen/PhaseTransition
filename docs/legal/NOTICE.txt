@@ -279,15 +279,12 @@ zlib License
 --------------------------------------------------------------------------------
 Vulkan-Headers (The Khronos Group Inc.)
 https://github.com/KhronosGroup/Vulkan-Headers
-Release: v1.4.328
-  Source archive (fetched at configure time, not vendored; in every build, whose renderer is
-  Vulkan):
-  https://github.com/KhronosGroup/Vulkan-Headers/archive/refs/tags/v1.4.328.tar.gz
-  SHA-256 3ad56d387179b47dd632432ccf989bbb69773e1d732692b7bbad9c4d36aa1304
+Release: v1.4.363 (commit 6802bb4733b63ed5efd3adb308a6c885ef180ea1), cloned at configure time, not
+  vendored; in every build, whose renderer is Vulkan
 
-Used in: cpp/cmake/external/vulkan_headers.cmake (fetch), cpp/src/wrapped_external/vulkan_include.h (single
-         entry point), cpp/src/infrastructure/rendering/vulkan/ (compiled into phase_infrastructure
-         and so into phase_engine)
+Used in: cpp/cmake/external/fetch_content/vulkan_headers.cmake (fetch), cpp/src/wrapped_external/vulkan_include.h (single
+         entry point), cpp/src/infrastructure/vulkan/, splat/ and rendering/ (compiled into the engine
+         library and so into phase_engine)
 
 What is used: the unmodified C API headers (vulkan/vulkan.h with vulkan/vk_platform.h,
 vulkan/vulkan_core.h and the vk_video/ headers it includes), with VK_NO_PROTOTYPES. Nothing links the Vulkan loader; the
@@ -310,21 +307,21 @@ release). The C headers used here carry "SPDX-License-Identifier: Apache-2.0".
   limitations under the License.
 
 --------------------------------------------------------------------------------
-MoltenVK (The Brenwill Workshop Ltd.; Khronos Group)
-https://github.com/KhronosGroup/MoltenVK
-Release: v1.4.2, the prebuilt release archive (downloaded at configure time, not vendored; in the
-  macOS build, where it is the Vulkan implementation):
-  https://github.com/KhronosGroup/MoltenVK/releases/download/v1.4.2/MoltenVK-macos.tar
-  SHA-256 f95765a6229cb7b915990a2890ce12ebe36a730b021545d3d52ae69ce4c4024e
+Vulkan-Loader (The Khronos Group Inc., LunarG, Inc. and Valve Corporation)
+https://github.com/KhronosGroup/Vulkan-Loader
+Release: v1.4.363 (commit 9e9518d2cf00054a220ae1a40f4406804b420ef5), cloned at configure time, not
+  vendored; in the macOS build, which has no Vulkan loader of its own
 
-Used in: cpp/cmake/external/fetch_content/moltenvk.cmake (download),
-         cpp/src/infrastructure/rendering/vulkan/platform/vulkan_library_accessor_macos.cc (opens
-         the unmodified libMoltenVK.dylib at run time; the engine does not link it)
+Used in: cpp/cmake/external/fetch_content/vulkan_loader.cmake (fetch, unmodified shared library
+         libvulkan.1.dylib, bundled beside the engine),
+         cpp/src/infrastructure/vulkan/loader/vulkan_library_accessor_macos.cc (opens it at run time;
+         the engine does not link it)
 
-Licensed under the Apache License, Version 2.0 (the archive's LICENSE, bundled as
-licenses/moltenvk_LICENSE):
+Licensed under the Apache License, Version 2.0 (the repository's LICENSE.txt, bundled as
+licenses/vulkan_loader_LICENSE.txt; a few files carry more permissive licenses named in their
+headers):
 
-  Copyright (c) 2015-2026 The Brenwill Workshop Ltd. (http://www.brenwill.com)
+  Copyright (c) 2014-2026 The Khronos Group Inc., Valve Corporation, LunarG, Inc.
 
   Licensed under the Apache License, Version 2.0 (the "License"); you may not use this file
   except in compliance with the License. You may obtain a copy of the License at
@@ -335,6 +332,53 @@ licenses/moltenvk_LICENSE):
   License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
   express or implied. See the License for the specific language governing permissions and
   limitations under the License.
+
+--------------------------------------------------------------------------------
+KosmicKrisp, the Vulkan driver of Mesa for Apple Silicon (LunarG, Inc., Google LLC and the Mesa
+contributors)
+https://www.mesa3d.org/ , https://docs.mesa3d.org/drivers/kosmickrisp.html
+Release: Mesa 26.3.1, the release source tarball (downloaded at configure time, not vendored; in the
+  macOS build, where it is the Vulkan driver):
+  https://archive.mesa3d.org/mesa-26.3.1.tar.xz
+  SHA-256 4e4e438eac7b840a9383988cbb7c08dad8041da544b9319fc26d319fa7348961
+
+Used in: cpp/cmake/external/fetch_content/kosmickrisp.cmake and kosmickrisp/ (fetch and Meson build
+         of this driver only, from the unmodified source; shared library
+         libvulkan_kosmickrisp.dylib, bundled beside the engine),
+         cpp/src/infrastructure/vulkan/loader/vulkan_library_accessor_macos.cc (opens it at run time
+         and hands it to the Vulkan loader; the engine does not link it)
+
+The files compiled into the driver are licensed under the MIT License, a few under Apache-2.0 or the
+Boost Software License 1.0, as their SPDX identifiers state (Mesa's docs/license.rst and the license
+texts of licenses/, bundled as licenses/KosmicKrisp_license.rst, licenses/KosmicKrisp_MIT,
+licenses/KosmicKrisp_Apache-2.0 and licenses/KosmicKrisp_BSL-1.0). The MIT License:
+
+  Copyright (c) 2025-2026 LunarG, Inc.; Copyright (c) 2025-2026 Google LLC; and the copyright
+  holders named in the Mesa source files
+
+  Permission is hereby granted, free of charge, to any person obtaining a copy of this software
+  and associated documentation files (the "Software"), to deal in the Software without
+  restriction, including without limitation the rights to use, copy, modify, merge, publish,
+  distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the
+  Software is furnished to do so, subject to the following conditions:
+
+  The above copyright notice and this permission notice (including the next paragraph) shall be
+  included in all copies or substantial portions of the Software.
+
+  THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING
+  BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+  NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM,
+  DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+  OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+Linked statically into the driver: SPIRV-Tools (The Khronos Group Inc. and contributors),
+https://github.com/KhronosGroup/SPIRV-Tools, tag vulkan-sdk-1.4.363.0, built from the unmodified
+source with SPIRV-Headers (commit 5c6004e758e0c80185ef2cee93ae5c10fa342a5b) by kosmickrisp.cmake;
+Apache License, Version 2.0 (its LICENSE, bundled as licenses/SPIRV-Tools_LICENSE).
+
+Build tools of the driver, not distributed: the LLVM 21.1.8 release archive for macOS arm64
+(Apache-2.0 WITH LLVM-exception), SPIRV-LLVM-Translator v21.1.14 (Apache-2.0 WITH LLVM-exception)
+and zstd 1.5.7 (BSD-3-Clause), which compile the driver's OpenCL C kernels into its source.
 
 --------------------------------------------------------------------------------
 GLFW (Marcus Geelnard, Camilla Löwy)
@@ -701,37 +745,19 @@ Apache License, Version 2.0; its NOTICE file follows, then the license text.
 --------------------------------------------------------------------------------
 COLMAP (ETH Zurich and UNC Chapel Hill; Johannes Schönberger)
 https://github.com/colmap/colmap
-Bundled form (preferred; cpp/cmake/external/fetch_content/colmap.cmake, built by the default
-configure): a CLI-only build of COLMAP 4.2.1 made by this product's build from pinned sources -
-GUI, OpenGL, CGAL, CUDA, ONNX, downloads and the AGPL LSD line detector disabled - with every
-dependency compiled from source as well: Ceres Solver 2.2.0 (BSD-3-Clause; Eigen's sparse solvers
-only), SuiteSparse 7.12.1 CHOLMOD with SuiteSparse_config, AMD, CAMD, COLAMD and CCOLAMD (BSD-3-
-Clause; CHOLMOD's Check, Cholesky and Partition modules LGPL-2.1+, its MatrixOps, Modify and
-Supernodal modules GPL-2.0+ - user decision 2026-11-13, the license is not a blocker for now),
-glog 0.7.1 and gflags 2.2.2 (BSD-3-Clause), Eigen 3.4.0 (MPL-2.0), METIS 5.1.0 with GKlib
-(Apache-2.0), SQLite 3.54.1 (public domain), Boost 1.89.0 Graph and ProgramOptions (BSL-1.0), the
-LLVM OpenMP runtime 21.1.8 (Apache-2.0 WITH LLVM-exception; macOS), PoseLib (BSD-3-Clause), faiss
-1.14.1 (MIT), COLMAP's own VLFeat (BSD-2-Clause) and PoissonRecon (MIT) sources, all linked into
-the program; and OpenImageIO 3.1.9.0 (Apache-2.0) as two shared libraries into which its own
-pinned dependencies are linked statically: Imath 3.1.10, OpenEXR 3.3.5, OpenColorIO 2.4.2 and
-pystring 1.1.4 (BSD-3-Clause), yaml-cpp 0.8.0, fmt 10.2.1, robin-map 1.4.0 and libdeflate 1.23
-(MIT), minizip-ng 4.0.10 (Zlib), libjpeg-turbo 3.1.2 (IJG, BSD-3-Clause, Zlib), libtiff 4.7.1
-(libtiff) and libpng 1.6.50 (libpng-2.0). On macOS BLAS/LAPACK, zlib and expat are the operating
-system's. On Windows they are bundled: OpenBLAS 0.3.30 as openblas.dll (BSD-3-Clause, with the
-reference LAPACK of netlib compiled in, modified BSD; licenses/colmap/openblas_*), and zlib and
-expat (MIT) as OpenImageIO's own shared dependency builds. This software is based in part on the
-work of the Independent JPEG Group (libjpeg-turbo). The engine runs it as a separate process (Pose Solve, "Solve from Images"), with the
-vocabulary tree COLMAP 3.11.1 published (colmap/share/colmap/, cpp/cmake/external/fetch_content/
-colmap_vocab_tree.cmake) for loop detection. The license text of every one of these ships in
-<bundle>/licenses/colmap/; the pinned URLs, SHA-256 checksums and options are recorded in
-<bundle>/manifest.json (colmap.build) - user decisions 2026-10-23 ("bundle"), 2026-10-24 (built by
-CMake from pinned sources) and 2026-11-13 (COLMAP 4.x).
-Fallback form (package.py --colmap <path>, or auto when the build has no COLMAP of its own): the
-distribution's COLMAP program and its shared libraries, with the distribution's copyright files in
-<bundle>/licenses/debian/. Those binaries include GPL- and AGPL-licensed components (COLMAP's
-src/thirdparty/LSD AGPL-3+, SuiteSparse SPQR and CHOLMOD Supernodal GPL-2+, FreeImage's GPL
-option, GMP's LGPL-3+/GPL-2+ dual license, Qt 5 LGPL-3); their source is the distribution's source
-packages (apt source <package>), and a written offer accompanies any binary distribution.
+Release referenced: 4.2.1
+
+Used in: cpp/src/core/io/colmap (COLMAP's sparse model and feature database formats, read and
+         written), cpp/src/core/module/reconstruction/pose_solve/feature_matching_flow.cc,
+         cpp/src/core/geometry/structure_from_motion/two_view_geometry_calculator_with_ransac.cc,
+         cpp/src/infrastructure/sfm/shaders/feature_matching/match_descriptors.comp
+
+What was derived: the rules of COLMAP's feature matching, written again in this product's own
+code - the descriptor distance with its distance and ratio limits and the mutual check
+(src/colmap/feature/sift.cc), the sequential pair scheme with its loop detection period
+(src/colmap/controllers/pairing.cc) and the two-view verification thresholds with the epipolar
+or planar verdict (src/colmap/estimators/two_view_geometry.cc). No COLMAP program is bundled or
+run and no COLMAP source file is compiled into the product.
 
 Copyright (c), ETH Zurich and UNC Chapel Hill. All rights reserved.
 (COPYING.txt of COLMAP 4.2.1; earlier releases: Copyright (c) 2018-2023 ETH Zurich and UNC
@@ -764,13 +790,54 @@ ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
 POSSIBILITY OF SUCH DAMAGE.
 
 --------------------------------------------------------------------------------
+VLFeat (Andrea Vedaldi, Brian Fulkerson and the VLFeat Team)
+https://www.vlfeat.org
+Release referenced: 0.9.20 (the copy in COLMAP 4.2.1, src/thirdparty/VLFeat)
+
+Used in: cpp/src/infrastructure/sfm/shaders/feature_extraction/,
+         cpp/src/infrastructure/sfm/vulkan/image_feature_extractor_with_vulkan.cc,
+         cpp/src/infrastructure/sfm/vulkan/scale_space_layout_calculator.cc
+
+What was derived: the steps and parameter choices of VLFeat's SIFT (vl/sift.c), written again as
+Vulkan compute shaders - the scale space levels and blur widths, the extremum refinement and its
+peak and edge tests, the orientation histogram and the 4x4x8 descriptor with its window, bin
+interpolation and normalisation. The SIFT method itself is D. Lowe's ("Distinctive Image
+Features from Scale-Invariant Keypoints", IJCV 2004).
+
+Copyright (C) 2007-11, Andrea Vedaldi and Brian Fulkerson
+Copyright (C) 2012-13, The VLFeat Team
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are
+met:
+1. Redistributions of source code must retain the above copyright
+   notice, this list of conditions and the following disclaimer.
+2. Redistributions in binary form must reproduce the above copyright
+   notice, this list of conditions and the following disclaimer in the
+   documentation and/or other materials provided with the
+   distribution.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+"AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
+HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+--------------------------------------------------------------------------------
 Geogram (Bruno Levy, Inria)
 https://github.com/BrunoLevy/geogram
 Release: v1.9.9 (git tag, fetched at configure time, not vendored)
 
 Used in: cpp/cmake/external/fetch_content/geogram.cmake (the library only, built as a static
          library and linked into the engine library), cpp/src/wrapped_external/geogram_delaunay_include.h,
-         cpp/src/core/geometry/convex_hull/convex_hull_calculator.cc (3D Delaunay convex hull)
+         cpp/src/core/geometry/topology/convex_hull_calculator.cc (3D Delaunay convex hull)
 
 Third-party code compiled into Geogram and so into the engine library (src/lib/geogram/third_party/,
 unmodified; the license texts ship in <bundle>/licenses/geogram_*): libMeshb 7.x (MIT, Loic Marechal, INRIA),
@@ -1262,6 +1329,23 @@ ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 --------------------------------------------------------------------------------
+SQLite (D. Richard Hipp and contributors)
+https://sqlite.org
+Release: 3.54.1 amalgamation (URL and SHA-256 pinned, fetched at configure time, not vendored)
+
+Used in: cpp/cmake/external/fetch_content/sqlite3.cmake (sqlite3.c compiled into the engine; reads
+the COLMAP feature and match database)
+
+Public domain (https://sqlite.org/copyright.html). Header of sqlite3.h:
+
+The author disclaims copyright to this source code.  In place of
+a legal notice, here is a blessing:
+
+   May you do good and not evil.
+   May you find forgiveness for yourself and forgive others.
+   May you share freely, never taking more than you give.
+
+--------------------------------------------------------------------------------
 TinyEXIF (Seacave)
 https://github.com/cdcseacave/TinyEXIF
 Release: 1.0.3 (git tag, fetched at configure time, not vendored)
@@ -1565,8 +1649,7 @@ https://gitlab.com/libeigen/eigen
 Release: 3.4.0 (git tag, fetched at configure time, not vendored; cpp/cmake/external/fetch_content/eigen.cmake)
 
 Used in: cpp/src/wrapped_external/eigen_dense_include.h and the engine's geometry code, and the
-compiled Hydra / Spark-DSG sources; header-only, compiled into the engine library. COLMAP's build
-uses the same release (see COLMAP above).
+compiled Hydra / Spark-DSG sources; header-only, compiled into the engine library.
 
 What is used: the unmodified headers of the Core, Dense and Geometry modules. EIGEN_MPL2_ONLY is
 defined for every translation unit, so no LGPL-licensed part of Eigen is compiled in. Eigen is
@@ -1587,15 +1670,37 @@ text-prompted concept masks. Distributed under the SAM License, a copy of which 
 Agreement; use is subject to its acceptable-use restrictions).
 
 --------------------------------------------------------------------------------
-Gemma 4 E4B instruction-tuned model, GGUF Q4_K_M (Google LLC; quantized by Unsloth AI)
-https://huggingface.co/google/gemma-4-E4B-it,
-https://huggingface.co/unsloth/gemma-4-E4B-it-GGUF (file gemma-4-E4B-it-Q4_K_M.gguf at revision
-bfc15c382204943c3a8fff0c750b94ae2364d7a3)
+Depth Anything 3 Small model weights (The Depth Anything 3 Team, ByteDance)
+https://github.com/ByteDance-Seed/Depth-Anything-3 (code at
+3d835ec1a5802d64a8b8b15f817a1ab54809bfe4),
+https://huggingface.co/depth-anything/DA3-SMALL (checkpoint model.safetensors at revision
+e08cab65ca0ec38e7826075418411ab90cab4da3, SHA-256
+364492e38a3a06d221ac75da7f6621ada3f2361cd24fde11ba79091e9f40efcf)
 
-What is used: the unmodified quantized weights, run locally by llama.cpp for the relation graph
-(models/relation_llm/). Licensed under the Apache License, Version 2.0; the license text ships in
-<bundle>/licenses/models/gemma-4_LICENSE-2.0.txt. Gemma is a trademark of Google LLC; this
-product is not affiliated with or endorsed by Google.
+What is used: the DA3-SMALL checkpoint exported by this product's build to ONNX with int8 weights
+(models/depth_anything/depth_anything_3_small.onnx; python/generators/depth_anything_generator.py)
+- used to estimate a depth map per input photo. The export reads the model code of the repository
+above at build time; no source file of it is compiled into or shipped with the product. Code and
+checkpoint are licensed under the Apache License, Version 2.0; the license text ships in
+<bundle>/licenses/models/depth-anything-3_LICENSE-2.0.txt. Only DA3-SMALL is used; the larger
+checkpoints of the same project carry other terms and are not part of this product.
+
+--------------------------------------------------------------------------------
+LFM3-VL-2B model, GGUF QAD-Q4_0 and vision projector Q8_0 (Liquid AI, Inc.)
+https://huggingface.co/LiquidAI/LFM3-VL-2B,
+https://huggingface.co/LiquidAI/LFM3-VL-2B-GGUF at revision
+1add221a5ea6c047fcf1eaaf2d247939d7cf8849: file LFM3-VL-2B-QAD-Q4_0.gguf (SHA-256
+621c455376cb96a20891697deb9975c6fb47dd5ea98ed3ad1f3b7e8f24f0b1e6) and file
+mmproj-LFM3-VL-2B-Q8_0.gguf (SHA-256
+c5c5b58d544a18da919172d2d0368090ea1a4a351b6feb7f8a326a264a5918ab)
+
+What is used: the unmodified quantized language model weights, run locally by llama.cpp for the
+relation graph, and the unmodified vision projector weights for image input
+(models/relation_llm/). The weights are not in the installer: it downloads them on request from
+the project's releases. Licensed under the LFM Open License v1.0; the license text
+ships in <bundle>/licenses/models/lfm-1.0_LICENSE.txt. PhaseTransition is distributed free of
+charge. LFM and Liquid AI are names of Liquid AI, Inc.; this product is not affiliated with or
+endorsed by Liquid AI.
 
 --------------------------------------------------------------------------------
 Desktop application components (Tauri shell and user interface)

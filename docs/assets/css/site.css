@@ -261,8 +261,8 @@ code { font-family: var(--font-mono); font-size: 0.85em; }
 .bench__bars { display: grid; gap: 14px; }
 .bench__row { display: grid; grid-template-columns: minmax(0, 300px) 1fr; gap: 8px 20px; align-items: center; }
 .bench__row dt { display: grid; gap: 2px; }
-.bench__os { font-weight: 600; font-size: 15px; }
-.bench__hw { color: var(--text-3); font-size: 13.5px; }
+.bench__name { font-weight: 600; font-size: 15px; }
+.bench__detail { color: var(--text-3); font-size: 13.5px; }
 .bench__row dd { display: flex; align-items: center; gap: 12px; margin: 0; }
 .bench__bar {
   flex: 0 0 auto; width: calc((100% - 6em) * var(--share)); height: 10px;

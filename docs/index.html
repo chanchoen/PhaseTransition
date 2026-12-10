@@ -60,7 +60,7 @@
         </a>
         <a class="button button--secondary" href="#demo">Watch demo</a>
       </div>
-      <p class="hero__meta">Windows 10/11 x64 with a Vulkan 1.3 GPU, or macOS 15.5 or later on a Mac with Apple silicon.</p>
+      <p class="hero__meta">Windows 10/11 x64 with a Vulkan 1.3 GPU, or macOS 26 or later on a Mac with Apple silicon.</p>
     </div>
   </section>
 
@@ -80,21 +80,22 @@
         <p class="bench__scene">Mip-NeRF 360 <em>garden</em> · 185 photos</p>
       </div>
       <dl class="bench__bars">
-        <div class="bench__row" style="--share: 0.583">
-          <dt><span class="bench__os">Windows 11</span><span class="bench__hw">RTX 4070 Laptop 8 GB · Ryzen 9 7945HX · 32 GB</span></dt>
-          <dd><span class="bench__bar" aria-hidden="true"></span><span class="bench__time">113.3 s</span></dd>
+        <div class="bench__row" style="--share: 0.949">
+          <dt><span class="bench__name">Pose Solve</span><span class="bench__detail">camera poses from the photos: features, matching, bundle adjustment</span></dt>
+          <dd><span class="bench__bar" aria-hidden="true"></span><span class="bench__time">76.4 s</span></dd>
         </div>
         <div class="bench__row" style="--share: 1">
-          <dt><span class="bench__os">macOS</span><span class="bench__hw">Apple M1 Pro · 16 GB</span></dt>
-          <dd><span class="bench__bar" aria-hidden="true"></span><span class="bench__time">194.2 s</span></dd>
+          <dt><span class="bench__name">Splats</span><span class="bench__detail">depth estimation, initialization, 5,000 iterations</span></dt>
+          <dd><span class="bench__bar" aria-hidden="true"></span><span class="bench__time">80.5 s</span></dd>
         </div>
       </dl>
       <dl class="bench__quality">
-        <div><dt>PSNR</dt><dd>25.71 dB</dd></div>
-        <div><dt>SSIM</dt><dd>0.778</dd></div>
-        <div><dt>Gaussians</dt><dd>661,698</dd></div>
+        <div><dt>Photos registered</dt><dd>185 / 185</dd></div>
+        <div><dt>PSNR</dt><dd>27.74 dB</dd></div>
+        <div><dt>SSIM</dt><dd>0.860</dd></div>
+        <div><dt>Gaussians</dt><dd>749,997</dd></div>
       </dl>
-      <p class="bench__note">Both machines produce the same result. Time is the Splats stage: camera import, initialization, optimization and the held-out check, without app startup. Every 8th photo is held out (24 views); Standard quality, 3,800 + 1,900 iterations, Vulkan compute (MoltenVK on macOS). Dataset: <a href="https://jonbarron.info/mipnerf360/">Mip-NeRF 360</a> (Barron et al., CVPR 2022).</p>
+      <p class="bench__note">Version 0.2.0 on Windows 11 (RTX 4070 Laptop 8 GB · Ryzen 9 7945HX · 32 GB), from the photos alone, without app startup. Pose Solve is the app's own structure from motion: SIFT features, matching and the mapper with its bundle adjustment run as Vulkan compute, pair verification on the CPU. Splats is loading the photos at a long side of 800 px, depth estimation, initialization, optimization at Standard quality and the held-out check; every 8th photo is held out (24 views). Dataset: <a href="https://jonbarron.info/mipnerf360/">Mip-NeRF 360</a> (Barron et al., CVPR 2022).</p>
     </div>
   </section>
 
@@ -116,7 +117,7 @@
       <div class="part__text">
         <p class="part__index">01</p>
         <h2 id="reconstruction-title">Reconstruction</h2>
-        <p>Start from a video, a set of photos or an E57 scan. Camera poses are estimated with COLMAP, and the scene is reconstructed with Gaussian Splatting.</p>
+        <p>Start from a video, a set of photos or an E57 scan. Camera poses are solved on the GPU, and the scene is reconstructed with Gaussian Splatting.</p>
         <ul class="part__stages" aria-label="Stages"><li>Capture</li><li>Splats</li></ul>
       </div>
     </article>
@@ -192,20 +193,20 @@
         <h3>Requirements</h3>
         <ul class="list">
           <li>Windows 10 or 11, 64-bit, with a GPU that has a Vulkan 1.3 driver</li>
-          <li>macOS 15.5 or later on a Mac with Apple silicon (M1 or later)</li>
-          <li>About 8 GB of free disk space with the language model</li>
+          <li>macOS 26 or later on a Mac with Apple silicon (M1 or later)</li>
+          <li>About 4 GB of free disk space with the AI model</li>
         </ul>
         <h3>Installing on Windows</h3>
         <ul class="list">
           <li>The installer is not code-signed, so Windows SmartScreen may warn. Choose <em>More info</em>, then <em>Run anyway</em>, or compare the SHA-256 first.</li>
-          <li>Setup offers to download the language model for the scene graph relations (about 5 GB). You can skip it; everything else works without it.</li>
+          <li>Setup offers to download the AI model (about 1.2 GB) for relations, the Assistant and material estimates. You can skip it and get it later from <em>PhaseTransition - Download AI Model</em> in the Start menu; everything else works without it.</li>
           <li>It installs for your user account only. Uninstall from <em>Settings → Apps</em>; your projects stay.</li>
         </ul>
         <h3>Installing on macOS</h3>
         <ul class="list">
           <li>Open the installer package. It installs PhaseTransition into <em>Applications</em>.</li>
           <li>The installer is not signed or notarized, so macOS may block it. Open <em>System Settings → Privacy &amp; Security</em> and choose <em>Open Anyway</em>, or compare the SHA-256 first.</li>
-          <li>The installer downloads the language model for the scene graph relations (about 5 GB) unless you clear <em>Relation graph AI model</em> under <em>Customize</em>; everything else works without it. To add it later, run the installer again.</li>
+          <li>The installer downloads the AI model (about 1.2 GB) for relations, the Assistant and material estimates unless you clear <em>AI model</em> under <em>Customize</em>; everything else works without it. To add it later, run the installer again.</li>
           <li>To uninstall, move the app to the Trash and, if you downloaded the model, delete <em>/Library/Application Support/PhaseTransition</em>; your projects stay.</li>
         </ul>
         <p>Free to use for non-commercial purposes. See the <a href="legal/EULA.txt">license</a>.</p>
@@ -218,6 +219,18 @@
       <h2 id="releases-title">Release notes</h2>
     </div>
     <div class="releases" data-releases>
+      <article class="release card">
+        <header class="release__head"><h3>0.2.0</h3></header>
+        <p>Windows 10/11 x64; macOS 26 or later on Apple silicon.</p>
+        <ul class="list">
+          <li>Capture: camera poses are solved by the app's own structure from motion on the GPU. COLMAP is no longer part of the app, and Pose Solve is much faster on long captures.</li>
+          <li>Reconstruction: a depth model (Depth Anything 3 Small) turns the solved views into a dense point cloud that starts the Gaussians; a new trainer optimizes them faster.</li>
+          <li>Scene graph: objects are placed in 3D through that point cloud. Relations come from a smaller local language model, LFM3-VL-2B: an optional 1.2 GB download during installation instead of 5 GB.</li>
+          <li>Simulation: colliders are built from the space no photo saw through, as boxes that do not overlap, and objects start at rest where they were captured. Estimate Physics names each object's material from its photo and sets its density and friction. While a simulation plays you can push and move objects, or ask the Assistant in English.</li>
+          <li>Projects: step results stay in memory until you save, so runs start and finish sooner.</li>
+          <li>macOS: the renderer runs on Vulkan through the bundled KosmicKrisp driver, which needs macOS 26.</li>
+        </ul>
+      </article>
       <article class="release card">
         <header class="release__head"><h3>0.1.0</h3><span class="release__tag">First release</span></header>
         <p>First public release (Windows 10/11 x64; macOS 15.5 or later on Apple silicon).</p>
@@ -239,7 +252,7 @@
       <p class="section__lede">This project stands on a lot of open work. Thanks to everyone behind it.</p>
     </div>
     <ul class="credits">
-      <li><strong>COLMAP</strong><span>camera poses</span></li>
+      <li><strong>COLMAP</strong><span>pose formats and matching rules</span></li>
       <li><strong>llama.cpp</strong><span>on-device inference</span></li>
       <li><strong>ONNX Runtime</strong><span>on-device inference</span></li>
       <li><strong>PhysX</strong><span>physics</span></li>
@@ -252,7 +265,6 @@
       <a href="legal/THIRD_PARTY_NOTICES_APP.txt">App notices</a> ·
       <a href="legal/MODEL_LICENSES.txt">Model licenses</a> ·
       <a href="https://github.com/chanchoen/PhaseTransition/releases/latest" data-repo-link="releases/latest">FFmpeg source</a> ·
-      <a href="https://github.com/colmap/colmap/tree/4.2.1">COLMAP source</a> ·
       <a href="legal/EULA.txt">License</a>
     </p>
   </section>

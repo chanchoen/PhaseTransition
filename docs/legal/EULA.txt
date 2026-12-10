@@ -37,8 +37,10 @@ those terms grant you. In particular:
     send it to Microsoft as described in those terms.
   - The SAM 3 model weights are provided by Meta under the SAM License
     (licenses\models\sam3_SAM_LICENSE).
-  - The Gemma 4 model weights, downloaded on request, are provided by Google under the Apache
-    License 2.0 (licenses\models\gemma-4_LICENSE-2.0.txt).
+  - The Depth Anything 3 Small model weights are provided by the Depth Anything 3 Team under the
+    Apache License 2.0 (licenses\models\depth-anything-3_LICENSE-2.0.txt).
+  - The LFM3-VL-2B model weights, downloaded on request, are provided by Liquid AI, Inc. under the
+    LFM Open License v1.0 (licenses\models\lfm-1.0_LICENSE.txt).
   - Some components are licensed under the GNU (Lesser) General Public License. Where those
     licenses require it, their source code is offered on the official download page.
 
@@ -71,7 +73,7 @@ This license ends automatically if you breach any of its terms. On termination y
 the Software and delete all copies.
 
 10. TRADEMARKS
-Microsoft, Windows, DirectML, Gemma, Meta and other names are trademarks of their respective
+Microsoft, Windows, DirectML, Liquid AI, LFM, Meta and other names are trademarks of their respective
 owners. Their mention does not imply any affiliation with or endorsement of the Software.
 
 11. GENERAL
