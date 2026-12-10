@@ -32,6 +32,7 @@
       <a href="#reconstruction">Reconstruction</a>
       <a href="#scene-graph">Scene Graph</a>
       <a href="#simulation">Simulation</a>
+      <a href="#assistant">Assistant</a>
       <a href="#download">Download</a>
     </nav>
     <a class="button button--secondary button--small" href="#download">Download</a>
@@ -140,13 +141,27 @@
   <section class="section" id="simulation" aria-labelledby="simulation-title">
     <article class="part">
       <figure class="media media--16x10">
-        <img src="assets/img/simulation.webp" alt="Physics mode on the kitchen scene: each object's collider filled and outlined with its center of mass, and the physics scene's bodies and joints counted on the right" width="1600" height="1000" loading="lazy" decoding="async">
+        <img src="assets/img/simulation.webp" alt="The kitchen scene playing: the selected toy bulldozer pushed with a drag, the push's direction and speed drawn beside the pointer" width="1600" height="1000" loading="lazy" decoding="async">
       </figure>
       <div class="part__text">
         <p class="part__index">03</p>
         <h2 id="simulation-title">Simulation</h2>
-        <p>Relations from the scene graph become joints, and each object gets a collider. The scene runs in PhysX with articulated bodies. You can import a URDF robot, attach camera, depth and lidar sensors, and record episodes. The scene, its physics and the episodes export as USD, which opens in Isaac Sim.</p>
+        <p>Relations from the scene graph become joints, and each object gets a collider. The scene runs in PhysX with articulated bodies. While it plays, drag an object to push it, or pick a point to move it there. You can import a URDF robot, attach camera, depth and lidar sensors, and record episodes. The scene, its physics and the episodes export as USD, which opens in Isaac Sim.</p>
         <ul class="part__stages" aria-label="Stages"><li>Structure</li><li>Physics</li><li>Robots &amp; Sensors</li><li>Scenarios &amp; Records</li></ul>
+      </div>
+    </article>
+  </section>
+
+  <section class="section" id="assistant" aria-labelledby="assistant-title">
+    <article class="part part--flip">
+      <figure class="media media--16x10">
+        <img src="assets/img/assistant.webp" alt="The Assistant bar over the playing kitchen scene: the command to push the toy bulldozer hard to the right, the push it gave and its reply" width="1600" height="1000" loading="lazy" decoding="async">
+      </figure>
+      <div class="part__text">
+        <p class="part__index">04</p>
+        <h2 id="assistant-title">Assistant</h2>
+        <p>Tell the simulation what to do in plain English. A language model running locally finds the objects you name, pushes or moves them in the playing scene, and answers in a sentence. Every action is listed with how it ended.</p>
+        <ul class="part__stages" aria-label="Actions"><li>Push</li><li>Move</li><li>Wait</li><li>Reset</li></ul>
       </div>
     </article>
   </section>
