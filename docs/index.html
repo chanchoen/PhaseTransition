@@ -143,6 +143,10 @@
       </table>
       <p class="bench__note">Version 0.2.0 on Windows 11 (RTX 4070 Laptop 8 GB · Ryzen 9 7945HX · 32 GB) and on macOS 26 (MacBook Pro, Apple M1 Pro · 16 GB), from the photos alone, without app startup. Pose Solve is the app's own structure from motion: SIFT features, matching and the mapper with its bundle adjustment run as Vulkan compute, pair verification on the CPU. Gaussian Splatting is depth estimation, initialization, optimization at Standard quality and the held-out check, on the photos at a long side of 800 px and without the time to load them; every 8th photo is held out (24 views). Dataset: <a href="https://jonbarron.info/mipnerf360/">Mip-NeRF 360</a> (Barron et al., CVPR 2022).</p>
     </div>
+    <div class="bench__source card">
+      <p><strong>Open source.</strong> The reconstruction steps (structure from motion, dense points and Gaussian Splatting training on Vulkan compute) are on GitHub under Apache-2.0.</p>
+      <a class="button button--secondary button--small" href="https://github.com/chanchoen/phase_reconstruction">phase_reconstruction on GitHub</a>
+    </div>
   </section>
 
   <section class="section" id="about" aria-labelledby="about-title">
