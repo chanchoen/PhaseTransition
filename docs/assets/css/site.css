@@ -268,25 +268,28 @@ code { font-family: var(--font-mono); font-size: 0.85em; }
 .bench__head h3 { font-size: 18px; }
 .bench__scene { color: var(--text-3); font: 400 14px/1.4 var(--font-mono); }
 .bench__scene em { font-style: normal; color: var(--text-2); }
-.bench__bars, .bench__quality { margin: 0; }
-.bench__bars { display: grid; gap: 14px; }
+.bench__bars { display: grid; gap: 18px; margin: 0; }
 .bench__row { display: grid; grid-template-columns: minmax(0, 300px) 1fr; gap: 8px 20px; align-items: center; }
 .bench__row dt { display: grid; gap: 2px; }
 .bench__name { font-weight: 600; font-size: 15px; }
 .bench__detail { color: var(--text-3); font-size: 13.5px; }
-.bench__row dd { display: flex; align-items: center; gap: 12px; margin: 0; }
+.bench__row dd { display: grid; gap: 8px; margin: 0; }
+.bench__platform { display: flex; align-items: center; gap: 12px; }
+.bench__os { flex: 0 0 5.5em; color: var(--text-2); font-size: 13.5px; }
 .bench__bar {
-  flex: 0 0 auto; width: calc((100% - 6em) * var(--share)); height: 10px;
+  flex: 0 0 auto; width: calc((100% - 12em) * var(--share)); height: 10px;
   border-radius: 999px; background: var(--accent);
 }
+.bench__platform--mac .bench__bar { background: var(--ember-600); }
 .bench__time { color: var(--text-1); font: 500 15px/1 var(--font-mono); white-space: nowrap; }
 .bench__quality {
-  display: flex; flex-wrap: wrap; gap: 10px 32px;
-  padding-top: 18px; border-top: 1px solid var(--border-subtle);
+  width: 100%; border-collapse: collapse;
+  border-top: 1px solid var(--border-subtle);
 }
-.bench__quality div { display: grid; gap: 2px; }
-.bench__quality dt { color: var(--text-3); font-size: 13.5px; }
-.bench__quality dd { margin: 0; font: 500 17px/1.3 var(--font-mono); }
+.bench__quality th, .bench__quality td { padding: 8px 24px 0 0; text-align: left; vertical-align: baseline; }
+.bench__quality thead th { padding-top: 18px; color: var(--text-3); font-size: 13.5px; font-weight: 400; }
+.bench__quality tbody th { color: var(--text-2); font-size: 13.5px; font-weight: 400; }
+.bench__quality tbody td { font: 500 17px/1.3 var(--font-mono); }
 .bench__note { color: var(--text-3); font-size: 14px; line-height: 1.65; }
 
 .download { display: grid; grid-template-columns: minmax(0, 400px) 1fr; gap: 48px; align-items: start; }
@@ -356,5 +359,8 @@ code { font-family: var(--font-mono); font-size: 0.85em; }
   .hero__actions .button { flex: 1 1 100%; }
   .bench { padding: 20px 18px; }
   .bench__row { grid-template-columns: 1fr; }
+  .bench__quality th, .bench__quality td { padding-right: 8px; }
+  .bench__quality thead th, .bench__quality tbody th { font-size: 12.5px; }
+  .bench__quality tbody td { font-size: 13px; }
   .section { padding-top: 72px; }
 }

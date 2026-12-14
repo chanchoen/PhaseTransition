@@ -106,22 +106,31 @@
         <p class="bench__scene">Mip-NeRF 360 <em>garden</em> · 185 photos</p>
       </div>
       <dl class="bench__bars">
-        <div class="bench__row" style="--share: 1">
+        <div class="bench__row">
           <dt><span class="bench__name">Pose Solve</span><span class="bench__detail">camera poses from the photos: features, matching, bundle adjustment</span></dt>
-          <dd><span class="bench__bar" aria-hidden="true"></span><span class="bench__time">76.4 s</span></dd>
+          <dd>
+            <span class="bench__platform" style="--share: 0.284"><span class="bench__os">Windows</span><span class="bench__bar" aria-hidden="true"></span><span class="bench__time">76.4 s</span></span>
+            <span class="bench__platform bench__platform--mac" style="--share: 1"><span class="bench__os">macOS</span><span class="bench__bar" aria-hidden="true"></span><span class="bench__time">269.2 s</span></span>
+          </dd>
         </div>
-        <div class="bench__row" style="--share: 0.721">
+        <div class="bench__row">
           <dt><span class="bench__name">Gaussian Splatting</span><span class="bench__detail">depth estimation, initialization, 5,000 iterations</span></dt>
-          <dd><span class="bench__bar" aria-hidden="true"></span><span class="bench__time">55.1 s</span></dd>
+          <dd>
+            <span class="bench__platform" style="--share: 0.205"><span class="bench__os">Windows</span><span class="bench__bar" aria-hidden="true"></span><span class="bench__time">55.1 s</span></span>
+            <span class="bench__platform bench__platform--mac" style="--share: 0.499"><span class="bench__os">macOS</span><span class="bench__bar" aria-hidden="true"></span><span class="bench__time">134.3 s</span></span>
+          </dd>
         </div>
       </dl>
-      <dl class="bench__quality">
-        <div><dt>Photos registered</dt><dd>185 / 185</dd></div>
-        <div><dt>PSNR</dt><dd>27.74 dB</dd></div>
-        <div><dt>SSIM</dt><dd>0.860</dd></div>
-        <div><dt>Gaussians</dt><dd>749,997</dd></div>
-      </dl>
-      <p class="bench__note">Version 0.2.0 on Windows 11 (RTX 4070 Laptop 8 GB · Ryzen 9 7945HX · 32 GB), from the photos alone, without app startup. Pose Solve is the app's own structure from motion: SIFT features, matching and the mapper with its bundle adjustment run as Vulkan compute, pair verification on the CPU. Gaussian Splatting is depth estimation, initialization, optimization at Standard quality and the held-out check, on the photos at a long side of 800 px and without the time to load them; every 8th photo is held out (24 views). Dataset: <a href="https://jonbarron.info/mipnerf360/">Mip-NeRF 360</a> (Barron et al., CVPR 2022).</p>
+      <table class="bench__quality">
+        <thead>
+          <tr><td></td><th scope="col">Photos registered</th><th scope="col">PSNR</th><th scope="col">SSIM</th><th scope="col">Gaussians</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Windows</th><td>185 / 185</td><td>27.74 dB</td><td>0.860</td><td>749,997</td></tr>
+          <tr><th scope="row">macOS</th><td>185 / 185</td><td>27.76 dB</td><td>0.860</td><td>749,790</td></tr>
+        </tbody>
+      </table>
+      <p class="bench__note">Version 0.2.0 on Windows 11 (RTX 4070 Laptop 8 GB · Ryzen 9 7945HX · 32 GB) and on macOS 26 (MacBook Pro, Apple M1 Pro · 16 GB), from the photos alone, without app startup. Pose Solve is the app's own structure from motion: SIFT features, matching and the mapper with its bundle adjustment run as Vulkan compute, pair verification on the CPU. Gaussian Splatting is depth estimation, initialization, optimization at Standard quality and the held-out check, on the photos at a long side of 800 px and without the time to load them; every 8th photo is held out (24 views). Dataset: <a href="https://jonbarron.info/mipnerf360/">Mip-NeRF 360</a> (Barron et al., CVPR 2022).</p>
     </div>
   </section>
 
