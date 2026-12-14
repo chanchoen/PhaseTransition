@@ -12,8 +12,10 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://chanchoen.github.io/PhaseTransition/">
   <meta property="og:site_name" content="PhaseTransition">
-  <meta property="og:image" content="https://chanchoen.github.io/PhaseTransition/assets/img/demo_poster.webp">
-  <meta property="og:image:alt" content="PhaseTransition reconstructing the Mip-NeRF 360 garden scene">
+  <meta property="og:image" content="https://chanchoen.github.io/PhaseTransition/assets/img/scene_graph.webp">
+  <meta property="og:image:alt" content="PhaseTransition's 3D scene graph of the Mip-NeRF 360 garden: the table, the vase and the dried flowers, with the relations a local language model inferred">
+  <meta property="og:image:width" content="1600">
+  <meta property="og:image:height" content="1000">
   <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">
   {
@@ -26,9 +28,16 @@
     "operatingSystem": "Windows 10, Windows 11, macOS 15.5",
     "softwareVersion": "0.2.0",
     "downloadUrl": "https://github.com/chanchoen/PhaseTransition/releases/latest",
-    "image": "https://chanchoen.github.io/PhaseTransition/assets/img/demo_poster.webp",
-    "screenshot": "https://chanchoen.github.io/PhaseTransition/assets/img/scene_graph.webp",
+    "image": "https://chanchoen.github.io/PhaseTransition/assets/img/scene_graph.webp",
+    "screenshot": "https://chanchoen.github.io/PhaseTransition/assets/img/reconstruction.webp",
     "keywords": "Gaussian Splatting, 3D reconstruction, real to sim, digital twin, 3D scene graph, physics simulation, PhysX, lidar simulation, depth camera simulation, USD, Isaac Sim",
+    "primaryImageOfPage": {
+      "@type": "ImageObject",
+      "contentUrl": "https://chanchoen.github.io/PhaseTransition/assets/img/scene_graph.webp",
+      "width": 1600,
+      "height": 1000,
+      "caption": "PhaseTransition's 3D scene graph of the Mip-NeRF 360 garden: the table, the vase and the dried flowers, with the relations a local language model inferred"
+    },
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
   }
   </script>
@@ -69,7 +78,8 @@
   <section class="hero">
     <div class="hero__inner">
       <h1>PhaseTransition</h1>
-      <p class="hero__lede">A desktop app that works from real captures. Give it a video, photos or a scan of a space: it reconstructs the space with Gaussian Splatting, builds a scene graph of the objects in it, and runs a physics simulation in the result.</p>
+      <p class="hero__tagline">Real-to-sim on the desktop.</p>
+      <p class="hero__lede">A desktop app that turns a video, photos or a scan of a real space into a physics simulation. It reconstructs the space with Gaussian Splatting, finds the objects and their relations, and simulates them in PhysX. Export the scene as USD for Isaac Sim.</p>
       <ol class="hero__parts" aria-label="Parts">
         <li><a href="#reconstruction">Reconstruction</a></li>
         <li><a href="#scene-graph">Scene Graph</a></li>
@@ -93,6 +103,7 @@
   <section class="section" id="demo" aria-labelledby="demo-title">
     <div class="section__head">
       <h2 id="demo-title">Demo</h2>
+      <p class="section__lede">The Mip-NeRF 360 garden, reconstructed from 185 photos and seen along the capture's camera path.</p>
     </div>
     <div class="teaser teaser--video" data-teaser data-video-download="">
       <video src="assets/video/demo_video.mp4" poster="assets/img/demo_poster.webp" width="1284" height="720" controls muted loop playsinline preload="metadata" aria-label="Demo video"></video>
@@ -139,8 +150,8 @@
       <h2 id="about-title">About</h2>
     </div>
     <div class="prose">
-      <p>Simulation is not stable yet in the current version.</p>
-      <p>Bug reports are welcome in <a href="https://github.com/chanchoen/PhaseTransition/issues" data-repo-link="issues">Issues</a>.</p>
+      <p>Simulation is not stable yet.</p>
+      <p>Report bugs in <a href="https://github.com/chanchoen/PhaseTransition/issues" data-repo-link="issues">Issues</a>.</p>
     </div>
   </section>
 
@@ -152,7 +163,7 @@
       <div class="part__text">
         <p class="part__index">01</p>
         <h2 id="reconstruction-title">Reconstruction</h2>
-        <p>Start from a video, a set of photos or an E57 scan. Camera poses are solved on the GPU, and the scene is reconstructed with Gaussian Splatting.</p>
+        <p>Start from a video, photos or an E57 scan. The app solves camera poses on the GPU with its own structure from motion, then trains 3D Gaussian Splatting.</p>
         <ul class="part__stages" aria-label="Steps"><li>Pose Solve</li><li>Estimate Depth</li><li>Optimize Gaussians</li></ul>
       </div>
     </article>
@@ -166,7 +177,7 @@
       <div class="part__text">
         <p class="part__index">02</p>
         <h2 id="scene-graph-title">Scene Graph</h2>
-        <p>Describe the objects you want to find in a text prompt. They are detected in the captured images and placed on the reconstruction as 3D objects, grouped by room. A language model running locally then proposes how the objects relate to each other, such as support, containment and articulation.</p>
+        <p>Name the objects to find in a text prompt. The app detects them in the photos and places them in 3D, grouped by room. A local language model then infers their relations, such as support, containment and articulation.</p>
         <ul class="part__stages" aria-label="Stages"><li>Spatial Graph</li><li>Relation Graph</li></ul>
       </div>
     </article>
@@ -180,7 +191,7 @@
       <div class="part__text">
         <p class="part__index">03</p>
         <h2 id="simulation-title">Simulation</h2>
-        <p>Relations from the scene graph become joints, and each object gets a collider. The scene runs in PhysX with articulated bodies. While it plays, drag an object to push it, or pick a point to move it there. You can import a URDF robot, attach camera, depth and lidar sensors, and record episodes. The scene, its physics and the episodes export as USD, which opens in Isaac Sim.</p>
+        <p>Each object gets a collider, and relations become joints. The scene runs in PhysX with articulated bodies. While it plays, drag an object to push it, or pick a point to move it. Add a URDF robot with camera, depth and lidar sensors, and record episodes. Export the scene and episodes as USD for Isaac Sim.</p>
         <ul class="part__stages" aria-label="Stages"><li>Structure</li><li>Physics</li><li>Robots &amp; Sensors</li><li>Scenarios &amp; Records</li></ul>
       </div>
     </article>
@@ -194,7 +205,7 @@
       <div class="part__text">
         <p class="part__index">04</p>
         <h2 id="assistant-title">Assistant</h2>
-        <p>Tell the simulation what to do in plain English. A language model running locally finds the objects you name, pushes or moves them in the playing scene, and answers in a sentence. Every action is listed with how it ended. A move shows its target as a sky-blue copy of the object, with an arrow from it, and lifts the object there.</p>
+        <p>Type a command in English, such as &ldquo;Put the vase on the table.&rdquo; A local language model finds the objects, pushes or moves them, and replies. Each action is listed with its result. A move shows the target as a sky-blue copy with an arrow.</p>
         <ul class="part__stages" aria-label="Actions"><li>Push</li><li>Move</li><li>Wait</li><li>Reset</li></ul>
       </div>
     </article>
@@ -204,14 +215,14 @@
     <div class="section__head">
       <p class="part__index">05</p>
       <h2 id="recordings-title">Recordings</h2>
-      <p class="section__lede">Camera, depth and lidar sensors recorded in the app on the Mip-NeRF 360 <em>garden</em> scene, reconstructed at real-world scale.</p>
+      <p class="section__lede">Sensor simulation in the app, on the <em>garden</em> scene at real-world scale.</p>
     </div>
     <div class="clips clips--single">
       <div class="clip" style="--ratio: 1.6">
         <figure class="media media--clip" data-video="assets/video/sensor_app.mp4" data-poster="assets/img/sensor_app.webp">
           <img src="assets/img/sensor_app.webp" alt="Robots &amp; Sensors in the app: a camera, a depth and a lidar sensor moving in a straight line over the garden table, the camera's frustum drawn and its view shown in its tag" width="1280" height="800" loading="lazy" decoding="async">
         </figure>
-        <p class="clip__caption"><strong>In the app</strong> A camera, a depth and a lidar sensor move in a straight line from one of the capture's cameras. The selected camera's view is drawn in its tag in the viewport.</p>
+        <p class="clip__caption"><strong>In the app</strong> Camera, depth and lidar sensors move in a straight line through the garden. The camera's view shows in its tag.</p>
       </div>
     </div>
     <div class="clips clips--row">
@@ -225,16 +236,16 @@
         <figure class="media media--clip" data-video="assets/video/sensor_depth.mp4" data-poster="assets/img/sensor_depth.webp">
           <img src="assets/img/sensor_depth.webp" alt="The depth sensor's image of the garden, coloured from near to far with a scale in metres" width="1050" height="720" loading="lazy" decoding="async">
         </figure>
-        <p class="clip__caption"><strong>Depth</strong> Distance per pixel, from rays cast into the Gaussians.</p>
+        <p class="clip__caption"><strong>Depth</strong> Distance per pixel, ray cast into the Gaussians.</p>
       </div>
       <div class="clip" style="--ratio: 1.778">
         <figure class="media media--clip" data-video="assets/video/sensor_lidar.mp4" data-poster="assets/img/sensor_lidar.webp">
           <img src="assets/img/sensor_lidar.webp" alt="The lidar sensor's scan of the garden as rings of 3D points coloured by distance" width="1280" height="720" loading="lazy" decoding="async">
         </figure>
-        <p class="clip__caption"><strong>Lidar</strong> 179 rings over 360°, shown as 3D points.</p>
+        <p class="clip__caption"><strong>Lidar</strong> 179 rings over 360°, as 3D points.</p>
       </div>
     </div>
-    <p class="clips__note">In the app, <em>Record Video</em> saves what the viewport shows and the selected sensor's view as MP4 files. The camera, depth and lidar frames here were saved with the app's test tools; saving depth and lidar from the app is not available yet.</p>
+    <p class="clips__note"><em>Record Video</em> saves the viewport and the selected sensor's view as MP4. The frames above were saved with test tools. Depth and lidar export from the app is not available yet.</p>
   </section>
 
   <section class="section" id="download" aria-labelledby="download-title">
