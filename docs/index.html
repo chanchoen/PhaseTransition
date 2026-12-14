@@ -3,11 +3,35 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>PhaseTransition</title>
-  <meta name="description" content="Reconstruct a real space with Gaussian Splatting, build a scene graph of the objects in it, and run a physics simulation in it.">
-  <meta property="og:title" content="PhaseTransition">
-  <meta property="og:description" content="Reconstruction, scene graph and simulation in one desktop app.">
+  <title>PhaseTransition: Gaussian Splatting to physics simulation, real to sim</title>
+  <meta name="description" content="Free desktop app for Windows and macOS. Reconstruct a real space from a video, photos or a scan with Gaussian Splatting, build a 3D scene graph of its objects, and run a PhysX simulation with robots, camera, depth and lidar sensors. Exports USD for Isaac Sim.">
+  <meta name="keywords" content="Gaussian Splatting, 3D Gaussian Splatting, 3D reconstruction, real to sim, real2sim, digital twin, scene graph, 3D scene graph, physics simulation, PhysX, robot simulation, lidar simulation, depth camera simulation, sensor simulation, structure from motion, USD, Isaac Sim, URDF, Vulkan, desktop app">
+  <link rel="canonical" href="https://chanchoen.github.io/PhaseTransition/">
+  <meta property="og:title" content="PhaseTransition: Gaussian Splatting to physics simulation">
+  <meta property="og:description" content="Reconstruct a real space with Gaussian Splatting, build a scene graph of its objects and simulate it with physics and sensors, in one desktop app.">
   <meta property="og:type" content="website">
+  <meta property="og:url" content="https://chanchoen.github.io/PhaseTransition/">
+  <meta property="og:site_name" content="PhaseTransition">
+  <meta property="og:image" content="https://chanchoen.github.io/PhaseTransition/assets/img/demo_poster.webp">
+  <meta property="og:image:alt" content="PhaseTransition reconstructing the Mip-NeRF 360 garden scene">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "PhaseTransition",
+    "url": "https://chanchoen.github.io/PhaseTransition/",
+    "description": "A desktop app that reconstructs a real space with Gaussian Splatting, builds a 3D scene graph of the objects in it, and runs a physics simulation with robots and camera, depth and lidar sensors in the result.",
+    "applicationCategory": "MultimediaApplication",
+    "operatingSystem": "Windows 10, Windows 11, macOS 15.5",
+    "softwareVersion": "0.2.0",
+    "downloadUrl": "https://github.com/chanchoen/PhaseTransition/releases/latest",
+    "image": "https://chanchoen.github.io/PhaseTransition/assets/img/demo_poster.webp",
+    "screenshot": "https://chanchoen.github.io/PhaseTransition/assets/img/scene_graph.webp",
+    "keywords": "Gaussian Splatting, 3D reconstruction, real to sim, digital twin, 3D scene graph, physics simulation, PhysX, lidar simulation, depth camera simulation, USD, Isaac Sim",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
   <meta name="color-scheme" content="dark light">
   <link rel="icon" href="assets/img/app_icon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -33,6 +57,7 @@
       <a href="#scene-graph">Scene Graph</a>
       <a href="#simulation">Simulation</a>
       <a href="#assistant">Assistant</a>
+      <a href="#recordings">Recordings</a>
       <a href="#download">Download</a>
     </nav>
     <a class="button button--secondary button--small" href="#download">Download</a>
@@ -61,7 +86,7 @@
         </a>
         <a class="button button--secondary" href="#demo">Watch demo</a>
       </div>
-      <p class="hero__meta">Windows 10/11 x64 with a Vulkan 1.3 GPU, or macOS 26 or later on a Mac with Apple silicon.</p>
+      <p class="hero__meta">Windows 10/11 x64 with a Vulkan 1.3 GPU, or macOS 15.5 or later on a Mac with Apple silicon.</p>
     </div>
   </section>
 
@@ -81,13 +106,13 @@
         <p class="bench__scene">Mip-NeRF 360 <em>garden</em> · 185 photos</p>
       </div>
       <dl class="bench__bars">
-        <div class="bench__row" style="--share: 0.949">
+        <div class="bench__row" style="--share: 1">
           <dt><span class="bench__name">Pose Solve</span><span class="bench__detail">camera poses from the photos: features, matching, bundle adjustment</span></dt>
           <dd><span class="bench__bar" aria-hidden="true"></span><span class="bench__time">76.4 s</span></dd>
         </div>
-        <div class="bench__row" style="--share: 1">
+        <div class="bench__row" style="--share: 0.721">
           <dt><span class="bench__name">Gaussian Splatting</span><span class="bench__detail">depth estimation, initialization, 5,000 iterations</span></dt>
-          <dd><span class="bench__bar" aria-hidden="true"></span><span class="bench__time">80.5 s</span></dd>
+          <dd><span class="bench__bar" aria-hidden="true"></span><span class="bench__time">55.1 s</span></dd>
         </div>
       </dl>
       <dl class="bench__quality">
@@ -96,7 +121,7 @@
         <div><dt>SSIM</dt><dd>0.860</dd></div>
         <div><dt>Gaussians</dt><dd>749,997</dd></div>
       </dl>
-      <p class="bench__note">Version 0.2.0 on Windows 11 (RTX 4070 Laptop 8 GB · Ryzen 9 7945HX · 32 GB), from the photos alone, without app startup. Pose Solve is the app's own structure from motion: SIFT features, matching and the mapper with its bundle adjustment run as Vulkan compute, pair verification on the CPU. Gaussian Splatting is loading the photos at a long side of 800 px, depth estimation, initialization, optimization at Standard quality and the held-out check; every 8th photo is held out (24 views). Dataset: <a href="https://jonbarron.info/mipnerf360/">Mip-NeRF 360</a> (Barron et al., CVPR 2022).</p>
+      <p class="bench__note">Version 0.2.0 on Windows 11 (RTX 4070 Laptop 8 GB · Ryzen 9 7945HX · 32 GB), from the photos alone, without app startup. Pose Solve is the app's own structure from motion: SIFT features, matching and the mapper with its bundle adjustment run as Vulkan compute, pair verification on the CPU. Gaussian Splatting is depth estimation, initialization, optimization at Standard quality and the held-out check, on the photos at a long side of 800 px and without the time to load them; every 8th photo is held out (24 views). Dataset: <a href="https://jonbarron.info/mipnerf360/">Mip-NeRF 360</a> (Barron et al., CVPR 2022).</p>
     </div>
   </section>
 
@@ -113,7 +138,7 @@
   <section class="section" id="reconstruction" aria-labelledby="reconstruction-title">
     <article class="part">
       <figure class="media media--16x10">
-        <img src="assets/img/reconstruction.webp" alt="The Reconstruction stage after a run on a kitchen scene: the splats seen from a capture camera, the capture's frames below and each step's results on the right" width="1600" height="1000" loading="lazy" decoding="async">
+        <img src="assets/img/reconstruction.webp" alt="The Reconstruction stage after a run on the garden scene: the splats of the table and the vase seen from a capture camera, the capture's frames below and each step's results on the right" width="1600" height="1000" loading="lazy" decoding="async">
       </figure>
       <div class="part__text">
         <p class="part__index">01</p>
@@ -127,7 +152,7 @@
   <section class="section" id="scene-graph" aria-labelledby="scene-graph-title">
     <article class="part part--flip">
       <figure class="media media--16x10">
-        <img src="assets/img/scene_graph.webp" alt="The Relation Graph stage on the kitchen scene: the objects painted in the viewport and the relations inferred between them listed below" width="1600" height="1000" loading="lazy" decoding="async">
+        <img src="assets/img/scene_graph.webp" alt="The Relation Graph stage on the garden scene: the table, the vase and the dried flowers painted in Graph mode, the vase supporting the flowers and a ball attached to the table, with the selected relation and the question the language model answered" width="1600" height="1000" loading="lazy" decoding="async">
       </figure>
       <div class="part__text">
         <p class="part__index">02</p>
@@ -140,8 +165,8 @@
 
   <section class="section" id="simulation" aria-labelledby="simulation-title">
     <article class="part">
-      <figure class="media media--16x10">
-        <img src="assets/img/simulation.webp" alt="The kitchen scene playing: the selected toy bulldozer pushed with a drag, the push's direction and speed drawn beside the pointer" width="1600" height="1000" loading="lazy" decoding="async">
+      <figure class="media media--clip" style="--ratio: 1.63" data-video="assets/video/vase_push.mp4" data-poster="assets/img/vase_push.webp">
+        <img src="assets/img/vase_push.webp" alt="The garden scene playing: the vase on the table pushed with a drag at 1.1 m/s, the dried flowers fixed to it tipping with it" width="916" height="562" loading="lazy" decoding="async">
       </figure>
       <div class="part__text">
         <p class="part__index">03</p>
@@ -154,16 +179,53 @@
 
   <section class="section" id="assistant" aria-labelledby="assistant-title">
     <article class="part part--flip">
-      <figure class="media media--16x10">
-        <img src="assets/img/assistant.webp" alt="The Assistant bar over the playing kitchen scene: the command to move the toy bulldozer onto the table, the move it made and its reply; the toy now stands at the right, away from the placemat it was on" width="1600" height="1000" loading="lazy" decoding="async">
+      <figure class="media media--clip" style="--ratio: 1.63" data-video="assets/video/vase_move_to.mp4" data-poster="assets/img/vase_move_to.webp">
+        <img src="assets/img/vase_move_to.webp" alt="Move in the garden scene: a sky-blue copy of the vase and its flowers placed beside it on the table with an arrow from the vase, then the vase lifted and carried there" width="916" height="562" loading="lazy" decoding="async">
       </figure>
       <div class="part__text">
         <p class="part__index">04</p>
         <h2 id="assistant-title">Assistant</h2>
-        <p>Tell the simulation what to do in plain English. A language model running locally finds the objects you name, pushes or moves them in the playing scene, and answers in a sentence. Every action is listed with how it ended.</p>
+        <p>Tell the simulation what to do in plain English. A language model running locally finds the objects you name, pushes or moves them in the playing scene, and answers in a sentence. Every action is listed with how it ended. A move shows its target as a sky-blue copy of the object, with an arrow from it, and lifts the object there.</p>
         <ul class="part__stages" aria-label="Actions"><li>Push</li><li>Move</li><li>Wait</li><li>Reset</li></ul>
       </div>
     </article>
+  </section>
+
+  <section class="section" id="recordings" aria-labelledby="recordings-title">
+    <div class="section__head">
+      <p class="part__index">05</p>
+      <h2 id="recordings-title">Recordings</h2>
+      <p class="section__lede">Camera, depth and lidar sensors recorded in the app on the Mip-NeRF 360 <em>garden</em> scene, reconstructed at real-world scale.</p>
+    </div>
+    <div class="clips clips--single">
+      <div class="clip" style="--ratio: 1.6">
+        <figure class="media media--clip" data-video="assets/video/sensor_app.mp4" data-poster="assets/img/sensor_app.webp">
+          <img src="assets/img/sensor_app.webp" alt="Robots &amp; Sensors in the app: a camera, a depth and a lidar sensor moving in a straight line over the garden table, the camera's frustum drawn and its view shown in its tag" width="1280" height="800" loading="lazy" decoding="async">
+        </figure>
+        <p class="clip__caption"><strong>In the app</strong> A camera, a depth and a lidar sensor move in a straight line from one of the capture's cameras. The selected camera's view is drawn in its tag in the viewport.</p>
+      </div>
+    </div>
+    <div class="clips clips--row">
+      <div class="clip" style="--ratio: 1.333">
+        <figure class="media media--clip" data-video="assets/video/sensor_camera.mp4" data-poster="assets/img/sensor_camera.webp">
+          <img src="assets/img/sensor_camera.webp" alt="The camera sensor's colour image of the garden" width="640" height="480" loading="lazy" decoding="async">
+        </figure>
+        <p class="clip__caption"><strong>Camera</strong> Colour, rendered from the Gaussians.</p>
+      </div>
+      <div class="clip" style="--ratio: 1.458">
+        <figure class="media media--clip" data-video="assets/video/sensor_depth.mp4" data-poster="assets/img/sensor_depth.webp">
+          <img src="assets/img/sensor_depth.webp" alt="The depth sensor's image of the garden, coloured from near to far with a scale in metres" width="1050" height="720" loading="lazy" decoding="async">
+        </figure>
+        <p class="clip__caption"><strong>Depth</strong> Distance per pixel, from rays cast into the Gaussians.</p>
+      </div>
+      <div class="clip" style="--ratio: 1.778">
+        <figure class="media media--clip" data-video="assets/video/sensor_lidar.mp4" data-poster="assets/img/sensor_lidar.webp">
+          <img src="assets/img/sensor_lidar.webp" alt="The lidar sensor's scan of the garden as rings of 3D points coloured by distance" width="1280" height="720" loading="lazy" decoding="async">
+        </figure>
+        <p class="clip__caption"><strong>Lidar</strong> 179 rings over 360°, shown as 3D points.</p>
+      </div>
+    </div>
+    <p class="clips__note">In the app, <em>Record Video</em> saves what the viewport shows and the selected sensor's view as MP4 files. The camera, depth and lidar frames here were saved with the app's test tools; saving depth and lidar from the app is not available yet.</p>
   </section>
 
   <section class="section" id="download" aria-labelledby="download-title">
@@ -208,7 +270,7 @@
         <h3>Requirements</h3>
         <ul class="list">
           <li>Windows 10 or 11, 64-bit, with a GPU that has a Vulkan 1.3 driver</li>
-          <li>macOS 26 or later on a Mac with Apple silicon (M1 or later)</li>
+          <li>macOS 15.5 or later on a Mac with Apple silicon (M1 or later)</li>
           <li>About 4 GB of free disk space with the AI model</li>
         </ul>
         <h3>Installing on Windows</h3>
@@ -236,14 +298,16 @@
     <div class="releases" data-releases>
       <article class="release card">
         <header class="release__head"><h3>0.2.0</h3></header>
-        <p>Windows 10/11 x64; macOS 26 or later on Apple silicon.</p>
+        <p>Windows 10/11 x64; macOS 15.5 or later on Apple silicon.</p>
         <ul class="list">
           <li>Capture: camera poses are solved by the app's own structure from motion on the GPU. COLMAP is no longer part of the app, and Pose Solve is much faster on long captures.</li>
           <li>Reconstruction: a depth model (Depth Anything 3 Small) turns the solved views into a dense point cloud that starts the Gaussians; a new trainer optimizes them faster.</li>
           <li>Scene graph: objects are placed in 3D through that point cloud. Relations come from a smaller local language model, LFM3-VL-2B: an optional 1.2 GB download during installation instead of 5 GB.</li>
-          <li>Simulation: colliders are built from the space no photo saw through, as boxes that do not overlap, and objects start at rest where they were captured. Estimate Physics names each object's material from its photo and sets its density and friction. While a simulation plays you can push and move objects, or ask the Assistant in English.</li>
+          <li>Simulation: colliders are built from the space no photo saw through, as boxes that do not overlap, and objects start at rest where they were captured. Estimate Physics names each object's material from its photo and sets its density and friction, and you can change the material. Relations can become joints. While a simulation plays you can push and move objects, or ask the Assistant in English. Move To shows the target as a sky-blue copy of the object with an arrow from it, and the objects a fixed joint holds to it move with it.</li>
+          <li>Sensors: place camera, depth and lidar sensors in the viewport; the selected sensor's view is drawn in its tag. Record Video saves what the viewport shows as an MP4, with the sensor's view in a second file.</li>
+          <li>Viewport: hovering an object shows its mask, and the capture's cameras can be hovered and clicked. The splats no longer drop to a coarse level while an object is moved.</li>
           <li>Projects: step results stay in memory until you save, so runs start and finish sooner.</li>
-          <li>macOS: the renderer runs on Vulkan through the bundled KosmicKrisp driver, which needs macOS 26.</li>
+          <li>macOS: the renderer stays on Vulkan through the bundled MoltenVK driver, and its Metal shaders are now compiled with fast math, which shortens Gaussian optimization.</li>
         </ul>
       </article>
       <article class="release card">
@@ -272,7 +336,7 @@
       <li><strong>ONNX Runtime</strong><span>on-device inference</span></li>
       <li><strong>PhysX</strong><span>physics</span></li>
       <li><strong>OpenUSD</strong><span>scene files</span></li>
-      <li><strong>FFmpeg</strong><span>video decoding</span></li>
+      <li><strong>FFmpeg</strong><span>video decoding and recording</span></li>
       <li><strong>Tauri</strong><span>desktop shell</span></li>
     </ul>
     <p class="legal-links">

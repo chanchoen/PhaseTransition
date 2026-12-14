@@ -252,6 +252,17 @@ code { font-family: var(--font-mono); font-size: 0.85em; }
 .media--16x10 { aspect-ratio: 16 / 10; }
 .media video, .media img { width: 100%; height: 100%; object-fit: cover; }
 
+/* Recordings: clips in rows of one height; each clip's width follows its --ratio (width / height). */
+.clips { display: flex; gap: 20px; align-items: flex-start; }
+.clips + .clips { margin-top: 20px; }
+.clip { flex: var(--ratio) 1 0; min-width: 0; }
+.clips--single .clip { flex: 0 1 900px; }
+.media--clip { aspect-ratio: var(--ratio); background: #000; }
+.media--clip video, .media--clip img { object-fit: contain; }
+.clip__caption { margin-top: 10px; color: var(--text-2); font-size: 14.5px; line-height: 1.6; }
+.clip__caption strong { display: block; color: var(--text-1); font-weight: 600; }
+.clips__note { margin-top: 20px; max-width: 46em; color: var(--text-3); font-size: 13.5px; line-height: 1.6; }
+
 .bench { display: grid; gap: 22px; margin-top: 24px; padding: 24px 26px; }
 .bench__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; }
 .bench__head h3 { font-size: 18px; }
@@ -334,6 +345,8 @@ code { font-family: var(--font-mono); font-size: 0.85em; }
   .download { grid-template-columns: 1fr; gap: 32px; }
   .part, .part--flip { grid-template-columns: 1fr; gap: 20px; }
   .part--flip .media { order: 0; }
+  .clips { flex-direction: column; }
+  .clip, .clips--single .clip { flex: none; width: 100%; }
 }
 
 @media (max-width: 600px) {

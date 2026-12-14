@@ -97,7 +97,7 @@
       video.preload = "metadata";
       if (reducedMotion) video.controls = true;
       else video.autoplay = true;
-      video.setAttribute("aria-label", figure.querySelector(".placeholder__label")?.textContent || "Feature clip");
+      video.setAttribute("aria-label", figure.querySelector(".placeholder__label")?.textContent || figure.querySelector("img")?.alt || "Feature clip");
       figure.replaceChildren(video);
       return video;
     };
