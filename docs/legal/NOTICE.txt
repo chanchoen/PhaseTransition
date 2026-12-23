@@ -772,56 +772,9 @@ Apache License, Version 2.0; its NOTICE file follows, then the license text.
    limitations under the License.
 
 --------------------------------------------------------------------------------
-COLMAP (ETH Zurich and UNC Chapel Hill; Johannes Schönberger)
-https://github.com/colmap/colmap
-Release referenced: 4.2.1
-
-Used in: cpp/src/core/io/colmap (COLMAP's sparse model and feature database formats, read and
-         written), cpp/src/core/module/reconstruction/pose_solve/feature_matching_flow.cc,
-         cpp/src/core/geometry/structure_from_motion/two_view_geometry_calculator_with_ransac.cc,
-         cpp/src/infrastructure/sfm/shaders/feature_matching/match_descriptors.comp
-
-What was derived: the rules of COLMAP's feature matching, written again in this product's own
-code - the descriptor distance with its distance and ratio limits and the mutual check
-(src/colmap/feature/sift.cc), the sequential pair scheme with its loop detection period
-(src/colmap/controllers/pairing.cc) and the two-view verification thresholds with the epipolar
-or planar verdict (src/colmap/estimators/two_view_geometry.cc). No COLMAP program is bundled or
-run and no COLMAP source file is compiled into the product.
-
-Copyright (c), ETH Zurich and UNC Chapel Hill. All rights reserved.
-(COPYING.txt of COLMAP 4.2.1; earlier releases: Copyright (c) 2018-2023 ETH Zurich and UNC
-Chapel Hill, Copyright (c) 2016-2023 Johannes Schönberger.)
-
-Redistribution and use in source and binary forms, with or without
-modification, are permitted provided that the following conditions are met:
-
-   * Redistributions of source code must retain the above copyright
-     notice, this list of conditions and the following disclaimer.
-
-   * Redistributions in binary form must reproduce the above copyright
-     notice, this list of conditions and the following disclaimer in the
-     documentation and/or other materials provided with the distribution.
-
-   * Neither the name of ETH Zurich and UNC Chapel Hill nor the names of
-     its contributors may be used to endorse or promote products derived
-     from this software without specific prior written permission.
-
-THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
-AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
-IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
-ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDERS OR CONTRIBUTORS BE
-LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
-CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF
-SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS
-INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN
-CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
-ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
-POSSIBILITY OF SUCH DAMAGE.
-
---------------------------------------------------------------------------------
 VLFeat (Andrea Vedaldi, Brian Fulkerson and the VLFeat Team)
 https://www.vlfeat.org
-Release referenced: 0.9.20 (the copy in COLMAP 4.2.1, src/thirdparty/VLFeat)
+Release referenced: 0.9.20
 
 Used in: cpp/src/infrastructure/sfm/shaders/feature_extraction/,
          cpp/src/infrastructure/sfm/vulkan/image_feature_extractor_with_vulkan.cc,
@@ -1358,23 +1311,6 @@ ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 --------------------------------------------------------------------------------
-SQLite (D. Richard Hipp and contributors)
-https://sqlite.org
-Release: 3.54.1 amalgamation (URL and SHA-256 pinned, fetched at configure time, not vendored)
-
-Used in: cpp/cmake/external/fetch_content/sqlite3.cmake (sqlite3.c compiled into the engine; reads
-the COLMAP feature and match database)
-
-Public domain (https://sqlite.org/copyright.html). Header of sqlite3.h:
-
-The author disclaims copyright to this source code.  In place of
-a legal notice, here is a blessing:
-
-   May you do good and not evil.
-   May you find forgiveness for yourself and forgive others.
-   May you share freely, never taking more than you give.
-
---------------------------------------------------------------------------------
 TinyEXIF (Seacave)
 https://github.com/cdcseacave/TinyEXIF
 Release: 1.0.3 (git tag, fetched at configure time, not vendored)
@@ -1745,6 +1681,6 @@ dtoa-short, selectors and option-ext are MPL-2.0, used unmodified; their source 
 from crates.io). The complete list with every license text ships in
 <bundle>/licenses/THIRD_PARTY_NOTICES_APP.txt.
 
-The user interface embeds the IBM Plex Sans and IBM Plex Mono fonts (Copyright 2017-2019 IBM
-Corp., via @fontsource), licensed under the SIL Open Font License 1.1, whose text ships in
-<bundle>/licenses/fonts/.
+The user interface embeds the Inter font (Copyright 2016 The Inter Project Authors) and the Geist
+Mono font (Copyright 2024 The Geist Project Authors), both via @fontsource and licensed under the
+SIL Open Font License 1.1, whose text ships in <bundle>/licenses/fonts/.

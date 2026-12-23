@@ -1,3 +1,11 @@
+/* Inter and Geist Mono are the app's fonts (@fontsource, SIL OFL 1.1; licenses in ../fonts/), served from the site. */
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 400; font-display: swap; src: url("../fonts/inter-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 500; font-display: swap; src: url("../fonts/inter-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 600; font-display: swap; src: url("../fonts/inter-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 700; font-display: swap; src: url("../fonts/inter-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "Geist Mono"; font-style: normal; font-weight: 400; font-display: swap; src: url("../fonts/geist-mono-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Geist Mono"; font-style: normal; font-weight: 500; font-display: swap; src: url("../fonts/geist-mono-latin-500-normal.woff2") format("woff2"); }
+
 :root {
   --ember-300: #FFAB66;
   --ember-400: #F68C36;
@@ -6,8 +14,8 @@
   --ember-700: #9C4A0B;
   --ember-950: #2B1503;
 
-  --font-sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-mono: "IBM Plex Mono", "SFMono-Regular", "Cascadia Mono", Consolas, monospace;
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "Geist Mono", "SFMono-Regular", "Cascadia Mono", Consolas, monospace;
 
   --page-width: 1120px;
   --gutter: 24px;
@@ -62,6 +70,7 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
 
 html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-h) + 16px); }
 
@@ -100,24 +109,26 @@ code { font-family: var(--font-mono); font-size: 0.85em; }
 }
 .skip:focus { top: 12px; }
 
+/* Buttons take the app Button sizes (tokens.css --pt-control-h-lg / -md, Button.module.css): lg for the hero and
+   the download cards, --small (md) for the nav and inline links. */
 .button {
-  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-  min-height: 44px; padding: 0 20px;
-  border: 1px solid transparent; border-radius: var(--radius-md);
-  font: 600 15px/1 var(--font-sans);
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  height: 32px; padding: 0 12px;
+  border: 1px solid transparent; border-radius: var(--radius-sm);
+  font: 500 12px/16px var(--font-sans);
   white-space: nowrap; cursor: pointer;
   transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
 }
 .button:hover { text-decoration: none; }
-.button svg { width: 18px; height: 18px; }
-.button--primary { background: var(--accent); color: var(--on-accent); }
+.button svg { width: 16px; height: 16px; }
+.button--primary { background: var(--accent); color: var(--on-accent); font-weight: 600; }
 .button--primary:hover { background: var(--accent-hover); }
 .button--primary:active { background: var(--accent-pressed); }
 .button--secondary { background: var(--raised); border-color: var(--border); color: var(--text-1); }
 .button--secondary:hover { border-color: var(--border-strong); }
 .button--ghost { color: var(--text-2); }
 .button--ghost:hover { color: var(--text-1); }
-.button--small { min-height: 34px; padding: 0 14px; font-size: 14px; }
+.button--small { height: 28px; padding: 0 10px; }
 .button--block { width: 100%; }
 
 .card {
@@ -143,7 +154,7 @@ code { font-family: var(--font-mono); font-size: 0.85em; }
   color: var(--text-1); font-weight: 600; font-size: 16px;
 }
 .brand:hover { text-decoration: none; }
-.nav__links { display: flex; gap: 4px; margin-left: auto; }
+.nav__links { position: relative; display: flex; gap: 4px; margin-left: auto; }
 .nav__links a {
   padding: 6px 10px; border-radius: var(--radius-sm);
   color: var(--text-2); font-size: 14px; font-weight: 500;
@@ -249,7 +260,7 @@ code { font-family: var(--font-mono); font-size: 0.85em; }
 }
 
 .media {
-  margin: 0; aspect-ratio: 16 / 9; overflow: hidden;
+  position: relative; margin: 0; aspect-ratio: 16 / 9; overflow: hidden;
   border: 1px solid var(--border-subtle); border-radius: var(--radius-lg);
   background: var(--surface);
 }
@@ -259,10 +270,47 @@ code { font-family: var(--font-mono); font-size: 0.85em; }
 /* Recordings: clips in rows of one height; each clip's width follows its --ratio (width / height). */
 .clips { display: flex; gap: 20px; align-items: flex-start; }
 .clips + .clips { margin-top: 20px; }
+.clips--part { margin-top: 36px; }
 .clip { flex: var(--ratio) 1 0; min-width: 0; }
 .clips--single .clip { flex: 0 1 900px; }
 .media--clip { aspect-ratio: var(--ratio); background: #000; }
 .media--clip video, .media--clip img { object-fit: contain; }
+.media--clip video { cursor: zoom-in; }
+/* A clip's buttons stand on the picture: on touch always, with a mouse while it is over the clip or a button has focus. */
+.media__controls { position: absolute; right: 8px; bottom: 8px; display: flex; gap: 6px; }
+@media (hover: hover) {
+  .media__controls { opacity: 0; transition: opacity 120ms ease; }
+  .media:hover .media__controls, .media:focus-within .media__controls { opacity: 1; }
+}
+.icon-button {
+  display: grid; place-items: center; width: 36px; height: 36px; padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.18); border-radius: var(--radius-sm);
+  background: rgba(17, 18, 20, 0.82); color: #ECEDEF; cursor: pointer;
+}
+.icon-button:hover { background: #202226; border-color: rgba(255, 255, 255, 0.34); }
+.icon-button svg { width: 20px; height: 20px; }
+
+/* The enlarged clip: dark in both themes, as the app in it. --w and --clip-ratio are the clip's own size. */
+html:has(.viewer[open]) { overflow: hidden; }
+.viewer {
+  width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none;
+  margin: 0; padding: 0; border: 0; background: #0B0C0E; color: #ECEDEF; color-scheme: dark;
+}
+.viewer[open] { display: grid; grid-template-rows: auto minmax(0, 1fr); }
+.viewer__bar { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-bottom: 1px solid #2A2C31; }
+.viewer__bar .icon-button:last-child { margin-left: auto; }
+.viewer__size { height: 36px; background: #202226; border-color: #34373D; color: #ECEDEF; }
+.viewer__stage {
+  container-type: size; display: grid; align-items: center; justify-content: safe center;
+  overflow: auto; overscroll-behavior: contain;
+}
+.viewer__stage video { width: min(var(--w), 100cqh * var(--clip-ratio)); max-width: none; height: auto; }
+.viewer__stage--fit video { width: min(var(--w), 100cqw, 100cqh * var(--clip-ratio)); }
+.clip__commands { display: grid; gap: 6px; margin: 12px 0 0; padding: 0; list-style: none; }
+.clip__commands li {
+  justify-self: start; max-width: 100%; padding: 6px 10px; border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm); background: var(--surface); color: var(--text-1); font: 500 13px/1.45 var(--font-mono);
+}
 .clip__caption { margin-top: 10px; color: var(--text-2); font-size: 14.5px; line-height: 1.6; }
 .clip__caption strong { display: block; color: var(--text-1); font-weight: 600; }
 .clips__note { margin-top: 20px; max-width: 46em; color: var(--text-3); font-size: 13.5px; line-height: 1.6; }
@@ -313,6 +361,7 @@ code { font-family: var(--font-mono); font-size: 0.85em; }
 .download__facts dt { color: var(--text-3); }
 .download__facts dd { margin: 0; color: var(--text-1); }
 .download__sha code { word-break: break-all; color: var(--text-2); }
+.download__sha .button { display: flex; margin-top: 8px; }
 .download__more, .download__mac { font-size: 14px; color: var(--text-3); }
 .download__info h3 { font-size: 18px; margin: 28px 0 12px; }
 .download__info h3:first-child { margin-top: 0; }
@@ -323,14 +372,6 @@ code { font-family: var(--font-mono); font-size: 0.85em; }
 .list strong { color: var(--text-1); font-weight: 600; }
 .list--steps { gap: 12px; }
 .list--steps li::marker { color: var(--accent); font: 600 15px var(--font-mono); }
-
-.releases { display: grid; gap: 16px; }
-.release { padding: 24px 26px; }
-.release__head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 12px; }
-.release__head h3 { font: 600 20px/1.2 var(--font-mono); }
-.release__tag { color: var(--text-3); font-size: 14px; }
-.release > p { color: var(--text-2); margin-bottom: 10px; }
-.releases__all { margin-top: 16px; font-size: 15px; }
 
 .credits {
   display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 10px;
@@ -353,7 +394,16 @@ code { font-family: var(--font-mono); font-size: 0.85em; }
 .footer__about { display: flex; flex-direction: column; gap: 4px; }
 
 @media (max-width: 960px) {
-  .nav__links { display: none; }
+  /* The sections are a second row that scrolls sideways; its end fades where more follows. */
+  :root { --nav-h: 96px; }
+  .nav__inner { flex-wrap: wrap; align-content: center; gap: 2px 24px; }
+  .nav__links {
+    order: 1; flex: 0 0 calc(100% + 2 * var(--gutter)); margin: 0 calc(-1 * var(--gutter)); padding: 0 32px 0 calc(var(--gutter) - 10px);
+    overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain;
+    mask-image: linear-gradient(to right, #000 calc(100% - 32px), transparent);
+  }
+  .nav__links::-webkit-scrollbar { display: none; }
+  .nav__links a { flex: none; padding: 8px 10px; }
   .nav__inner > .button { margin-left: auto; }
   .download { grid-template-columns: 1fr; gap: 32px; }
   .part, .part--flip { grid-template-columns: 1fr; gap: 20px; }

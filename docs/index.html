@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>PhaseTransition: Gaussian Splatting to physics simulation, real to sim</title>
-  <meta name="description" content="Free desktop app for Windows and macOS. Reconstruct a real space from a video, photos or a scan with Gaussian Splatting, build a 3D scene graph of its objects, and run a PhysX simulation with robots, camera, depth and lidar sensors. Exports USD for Isaac Sim.">
+  <title>PhaseTransition: Gaussian Splatting to physics simulation</title>
+  <meta name="description" content="Free app for Windows and macOS: reconstruct a real space with Gaussian Splatting, find its objects, and simulate it with physics, robots and sensors.">
   <meta name="keywords" content="Gaussian Splatting, 3D Gaussian Splatting, 3D reconstruction, real to sim, real2sim, digital twin, scene graph, 3D scene graph, physics simulation, PhysX, robot simulation, lidar simulation, depth camera simulation, sensor simulation, structure from motion, USD, Isaac Sim, URDF, Vulkan, desktop app">
   <link rel="canonical" href="https://chanchoen.github.io/PhaseTransition/">
   <meta property="og:title" content="PhaseTransition: Gaussian Splatting to physics simulation">
@@ -12,10 +12,11 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://chanchoen.github.io/PhaseTransition/">
   <meta property="og:site_name" content="PhaseTransition">
-  <meta property="og:image" content="https://chanchoen.github.io/PhaseTransition/assets/img/scene_graph.webp">
-  <meta property="og:image:alt" content="PhaseTransition's 3D scene graph of the Mip-NeRF 360 garden: the table, the vase and the dried flowers, with the relations a local language model inferred">
-  <meta property="og:image:width" content="1600">
-  <meta property="og:image:height" content="1000">
+  <meta property="og:image" content="https://chanchoen.github.io/PhaseTransition/assets/img/share.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:alt" content="PhaseTransition, real-to-sim on the desktop: the app showing the scene graph of a garden table, a vase and dried flowers">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">
   {
@@ -23,10 +24,10 @@
     "@type": "SoftwareApplication",
     "name": "PhaseTransition",
     "url": "https://chanchoen.github.io/PhaseTransition/",
-    "description": "A desktop app that reconstructs a real space with Gaussian Splatting, builds a 3D scene graph of the objects in it, and runs a physics simulation with robots and camera, depth and lidar sensors in the result.",
+    "description": "A desktop app that reconstructs a real space with Gaussian Splatting, builds a 3D scene graph of the objects in it, and runs a physics simulation with robots and camera, depth and lidar sensors in the result. An assistant takes commands in plain English, with a language model that runs on the computer.",
     "applicationCategory": "MultimediaApplication",
     "operatingSystem": "Windows 10, Windows 11, macOS 15.5",
-    "softwareVersion": "0.2.0",
+    "softwareVersion": "0.3.0",
     "downloadUrl": "https://github.com/chanchoen/PhaseTransition/releases/latest",
     "image": "https://chanchoen.github.io/PhaseTransition/assets/img/scene_graph.webp",
     "screenshot": "https://chanchoen.github.io/PhaseTransition/assets/img/reconstruction.webp",
@@ -36,16 +37,18 @@
       "contentUrl": "https://chanchoen.github.io/PhaseTransition/assets/img/scene_graph.webp",
       "width": 1600,
       "height": 1000,
-      "caption": "PhaseTransition's 3D scene graph of the Mip-NeRF 360 garden: the table, the vase and the dried flowers, with the relations a local language model inferred"
+      "caption": "PhaseTransition's 3D scene graph of the Mip-NeRF 360 garden: the table, the vase and the dried flowers with the relations between them"
     },
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
   }
   </script>
   <meta name="color-scheme" content="dark light">
-  <link rel="icon" href="assets/img/app_icon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+  <meta name="theme-color" content="#0B0C0E" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#F4F5F6" media="(prefers-color-scheme: light)">
+  <link rel="icon" href="assets/img/icon_96.png" type="image/png" sizes="96x96">
+  <link rel="icon" href="assets/img/app_icon.svg" type="image/svg+xml" sizes="any">
+  <link rel="apple-touch-icon" href="assets/img/apple_touch_icon.png">
+  <link rel="preload" href="assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/site.css">
   <script src="assets/js/site.js" defer></script>
 </head>
@@ -67,7 +70,6 @@
       <a href="#simulation">Simulation</a>
       <a href="#assistant">Assistant</a>
       <a href="#recordings">Recordings</a>
-      <a href="#download">Download</a>
     </nav>
     <a class="button button--secondary button--small" href="#download">Download</a>
   </div>
@@ -90,11 +92,11 @@
           <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v9m0 0-3.5-3.5M10 12l3.5-3.5M4 15.5h12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
           Download for Windows
         </a>
-        <a class="button button--secondary" href="https://github.com/chanchoen/PhaseTransition/releases/latest" data-download-mac data-platform-button="mac">
+        <a class="button button--secondary" href="https://github.com/chanchoen/PhaseTransition/releases" data-download-mac data-platform-button="mac">
           <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v9m0 0-3.5-3.5M10 12l3.5-3.5M4 15.5h12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
           Download for macOS
         </a>
-        <a class="button button--secondary" href="#demo">Watch demo</a>
+        <a class="button button--secondary" href="#demo" data-watch-demo>Watch demo</a>
       </div>
       <p class="hero__meta">Windows 10/11 x64 with a Vulkan 1.3 GPU, or macOS 15.5 or later on a Mac with Apple silicon.</p>
     </div>
@@ -120,15 +122,15 @@
         <div class="bench__row">
           <dt><span class="bench__name">Pose Solve</span><span class="bench__detail">camera poses from the photos: features, matching, bundle adjustment</span></dt>
           <dd>
-            <span class="bench__platform" style="--share: 0.284"><span class="bench__os">Windows</span><span class="bench__bar" aria-hidden="true"></span><span class="bench__time">76.4 s</span></span>
-            <span class="bench__platform bench__platform--mac" style="--share: 1"><span class="bench__os">macOS</span><span class="bench__bar" aria-hidden="true"></span><span class="bench__time">269.2 s</span></span>
+            <span class="bench__platform" style="--share: 0.278"><span class="bench__os">Windows</span><span class="bench__bar" aria-hidden="true"></span><span class="bench__time">37.3 s</span></span>
+            <span class="bench__platform bench__platform--mac" style="--share: 0.702"><span class="bench__os">macOS</span><span class="bench__bar" aria-hidden="true"></span><span class="bench__time">94.3 s</span></span>
           </dd>
         </div>
         <div class="bench__row">
-          <dt><span class="bench__name">Gaussian Splatting</span><span class="bench__detail">depth estimation, initialization, 5,000 iterations</span></dt>
+          <dt><span class="bench__name">Gaussian Splatting</span><span class="bench__detail">depth estimation, initialization, 10 iterations per photo (at least 5,000)</span></dt>
           <dd>
-            <span class="bench__platform" style="--share: 0.205"><span class="bench__os">Windows</span><span class="bench__bar" aria-hidden="true"></span><span class="bench__time">55.1 s</span></span>
-            <span class="bench__platform bench__platform--mac" style="--share: 0.499"><span class="bench__os">macOS</span><span class="bench__bar" aria-hidden="true"></span><span class="bench__time">134.3 s</span></span>
+            <span class="bench__platform" style="--share: 0.410"><span class="bench__os">Windows</span><span class="bench__bar" aria-hidden="true"></span><span class="bench__time">55.1 s</span></span>
+            <span class="bench__platform bench__platform--mac" style="--share: 1"><span class="bench__os">macOS</span><span class="bench__bar" aria-hidden="true"></span><span class="bench__time">134.3 s</span></span>
           </dd>
         </div>
       </dl>
@@ -141,7 +143,7 @@
           <tr><th scope="row">macOS</th><td>185 / 185</td><td>27.76 dB</td><td>0.860</td><td>749,790</td></tr>
         </tbody>
       </table>
-      <p class="bench__note">Version 0.2.0 on Windows 11 (RTX 4070 Laptop 8 GB · Ryzen 9 7945HX · 32 GB) and on macOS 26 (MacBook Pro, Apple M1 Pro · 16 GB), from the photos alone, without app startup. Pose Solve is the app's own structure from motion: SIFT features, matching and the mapper with its bundle adjustment run as Vulkan compute, pair verification on the CPU. Gaussian Splatting is depth estimation, initialization, optimization at Standard quality and the held-out check, on the photos at a long side of 800 px and without the time to load them; every 8th photo is held out (24 views). Dataset: <a href="https://jonbarron.info/mipnerf360/">Mip-NeRF 360</a> (Barron et al., CVPR 2022).</p>
+      <p class="bench__note">Measured on Windows 11 (RTX 4070 Laptop 8 GB · Ryzen 9 7945HX · 32 GB) and on macOS 26 (MacBook Pro, Apple M1 Pro · 16 GB), from the photos alone, without app startup. Gaussian Splatting is version 0.2.0. Pose Solve has the faster feature matching that came after 0.2.0; its result is the same. Pose Solve is the app's own structure from motion: SIFT features, matching and the mapper with its bundle adjustment run as Vulkan compute, pair verification on the CPU. Gaussian Splatting is depth estimation, initialization, optimization at Standard quality and the held-out check, on the photos at a long side of 800 px and without the time to load them; every 8th photo is held out (24 views). Dataset: <a href="https://jonbarron.info/mipnerf360/">Mip-NeRF 360</a> (Barron et al., CVPR 2022).</p>
     </div>
     <div class="bench__source card">
       <p><strong>Open source.</strong> The reconstruction steps (structure from motion, dense points and Gaussian Splatting training on Vulkan compute) are on GitHub under Apache-2.0.</p>
@@ -161,13 +163,15 @@
 
   <section class="section" id="reconstruction" aria-labelledby="reconstruction-title">
     <article class="part">
-      <figure class="media media--16x10">
-        <img src="assets/img/reconstruction.webp" alt="The Reconstruction stage after a run on the garden scene: the splats of the table and the vase seen from a capture camera, the capture's frames below and each step's results on the right" width="1600" height="1000" loading="lazy" decoding="async">
+      <figure class="media media--clip" style="--ratio: 1.6" data-video="assets/video/training.mp4" data-poster="assets/img/training.webp">
+        <img src="assets/img/training.webp" alt="The garden scene in the viewport while its Gaussians are optimized, seen from one photo position after another, with the run's progress in the footer" width="1280" height="800" loading="lazy" decoding="async">
       </figure>
       <div class="part__text">
         <p class="part__index">01</p>
         <h2 id="reconstruction-title">Reconstruction</h2>
         <p>Start from a video, photos or an E57 scan. The app solves camera poses on the GPU with its own structure from motion, then trains 3D Gaussian Splatting.</p>
+        <p>This part is open source. The code is on GitHub as <a href="https://github.com/chanchoen/phase_reconstruction">phase_reconstruction</a> (Apache-2.0), with a command line and libraries you can build on.</p>
+        <p>The clip shows the training at 4 times the speed. The viewport looks through the photo positions the Gaussians are learned from.</p>
         <ul class="part__stages" aria-label="Steps"><li>Pose Solve</li><li>Estimate Depth</li><li>Optimize Gaussians</li></ul>
       </div>
     </article>
@@ -175,13 +179,14 @@
 
   <section class="section" id="scene-graph" aria-labelledby="scene-graph-title">
     <article class="part part--flip">
-      <figure class="media media--16x10">
-        <img src="assets/img/scene_graph.webp" alt="The Relation Graph stage on the garden scene: the table, the vase and the dried flowers painted in Graph mode, the vase supporting the flowers and a ball attached to the table, with the selected relation and the question the language model answered" width="1600" height="1000" loading="lazy" decoding="async">
+      <figure class="media media--clip" style="--ratio: 1.6" data-video="assets/video/graph_relate.mp4" data-poster="assets/img/graph_relate.webp">
+        <img src="assets/img/graph_relate.webp" alt="A relation added by hand: the table and the vase selected in turn, supports chosen from the list of kinds, and the relation drawn between them" width="1280" height="800" loading="lazy" decoding="async">
       </figure>
       <div class="part__text">
         <p class="part__index">02</p>
         <h2 id="scene-graph-title">Scene Graph</h2>
         <p>Name the objects to find in a text prompt. The app detects them in the photos and places them in 3D, grouped by room. A local language model then infers their relations, such as support, containment and articulation.</p>
+        <p>Correct the graph by hand where the model is wrong. In the clip it missed that the table supports the vase, so the relation is added. Your edits are kept when you run again.</p>
         <ul class="part__stages" aria-label="Stages"><li>Spatial Graph</li><li>Relation Graph</li></ul>
       </div>
     </article>
@@ -199,20 +204,81 @@
         <ul class="part__stages" aria-label="Stages"><li>Structure</li><li>Physics</li><li>Robots &amp; Sensors</li><li>Scenarios &amp; Records</li></ul>
       </div>
     </article>
+    <div class="clips clips--single clips--part">
+      <div class="clip" style="--ratio: 1.63">
+        <figure class="media media--clip" data-video="assets/video/vase_move_to.mp4" data-poster="assets/img/vase_move_to.webp">
+          <img src="assets/img/vase_move_to.webp" alt="Move in the garden scene: a sky-blue copy of the vase and its flowers placed beside it on the table with an arrow from the vase, then the vase lifted and carried there" width="916" height="562" loading="lazy" decoding="async">
+        </figure>
+        <p class="clip__caption"><strong>Move an object</strong> Pick a point. A sky-blue copy shows where the object will go, and what is fixed to it moves with it.</p>
+      </div>
+    </div>
   </section>
 
   <section class="section" id="assistant" aria-labelledby="assistant-title">
-    <article class="part part--flip">
-      <figure class="media media--clip" style="--ratio: 1.63" data-video="assets/video/vase_move_to.mp4" data-poster="assets/img/vase_move_to.webp">
-        <img src="assets/img/vase_move_to.webp" alt="Move in the garden scene: a sky-blue copy of the vase and its flowers placed beside it on the table with an arrow from the vase, then the vase lifted and carried there" width="916" height="562" loading="lazy" decoding="async">
-      </figure>
-      <div class="part__text">
-        <p class="part__index">04</p>
-        <h2 id="assistant-title">Assistant</h2>
-        <p>Type a command in English, such as &ldquo;Put the vase on the table.&rdquo; A local language model finds the objects, pushes or moves them, and replies. Each action is listed with its result. A move shows the target as a sky-blue copy with an arrow.</p>
-        <ul class="part__stages" aria-label="Actions"><li>Push</li><li>Move</li><li>Wait</li><li>Reset</li></ul>
+    <div class="section__head">
+      <p class="part__index">04</p>
+      <h2 id="assistant-title">Assistant</h2>
+      <p class="section__lede">Type what you want in plain English. A language model on your computer looks around the scene, answers questions, moves objects, places sensors and edits the scene graph.</p>
+      <ul class="part__stages" aria-label="What it does"><li>Look</li><li>Ask</li><li>Simulate</li><li>Record</li><li>Edit</li></ul>
+    </div>
+    <div class="clips clips--single">
+      <div class="clip" style="--ratio: 1.6">
+        <figure class="media media--clip" data-video="assets/video/assistant_move.mp4" data-poster="assets/img/assistant_move.webp">
+          <img src="assets/img/assistant_move.webp" alt="A ball lifted and set down beside another ball, its target shown as a sky-blue copy" width="1280" height="800" loading="lazy" decoding="async">
+        </figure>
+        <ol class="clip__commands" aria-label="Typed commands"><li>Move ball_3 next to ball_2.</li></ol>
+        <p class="clip__caption"><strong>Simulate</strong> The ball is lifted, carried and set down. A sky-blue copy shows where it will go.</p>
       </div>
-    </article>
+    </div>
+    <div class="clips clips--row">
+      <div class="clip" style="--ratio: 1.6">
+        <figure class="media media--clip" data-video="assets/video/assistant_look.mp4" data-poster="assets/img/assistant_look.webp">
+          <img src="assets/img/assistant_look.webp" alt="The view moved to the vase, then to its back" width="1280" height="800" loading="lazy" decoding="async">
+        </figure>
+        <ol class="clip__commands" aria-label="Typed commands"><li>Find the vase.</li><li>Look at the vase from behind.</li></ol>
+        <p class="clip__caption"><strong>Look</strong> The view moves to a photo position that sees the object.</p>
+      </div>
+      <div class="clip" style="--ratio: 1.6">
+        <figure class="media media--clip" data-video="assets/video/assistant_ask.mp4" data-poster="assets/img/assistant_ask.webp">
+          <img src="assets/img/assistant_ask.webp" alt="The Assistant answering how many pots the scene has and how far the vase is from a ball" width="1280" height="800" loading="lazy" decoding="async">
+        </figure>
+        <ol class="clip__commands" aria-label="Typed commands"><li>How many pots are there?</li><li>How far is the vase from ball_1?</li></ol>
+        <p class="clip__caption"><strong>Ask</strong> Counts and distances come from the scene, not from a guess.</p>
+      </div>
+    </div>
+    <div class="clips clips--row">
+      <div class="clip" style="--ratio: 1.6">
+        <figure class="media media--clip" data-video="assets/video/assistant_chain.mp4" data-poster="assets/img/assistant_chain.webp">
+          <img src="assets/img/assistant_chain.webp" alt="A metal ball pushed to the left, a wait of two seconds and a reset, listed as three finished steps" width="1280" height="800" loading="lazy" decoding="async">
+        </figure>
+        <ol class="clip__commands" aria-label="Typed commands"><li>Push ball_3 hard to the left, wait 2 seconds, then reset the simulation.</li></ol>
+        <p class="clip__caption"><strong>Several steps in one sentence</strong> It works through them in order and lists each one with its result.</p>
+      </div>
+      <div class="clip" style="--ratio: 1.6">
+        <figure class="media media--clip" data-video="assets/video/assistant_sensor.mp4" data-poster="assets/img/assistant_sensor.webp">
+          <img src="assets/img/assistant_sensor.webp" alt="A camera sensor placed at the current view, then turned to a ball, its picture shown in its tag" width="1280" height="800" loading="lazy" decoding="async">
+        </figure>
+        <ol class="clip__commands" aria-label="Typed commands"><li>Add a camera sensor here.</li><li>Point Camera 1 at ball_2.</li></ol>
+        <p class="clip__caption"><strong>Record</strong> Place and aim sensors, or ask for a screenshot or a video.</p>
+      </div>
+    </div>
+    <div class="clips clips--row">
+      <div class="clip" style="--ratio: 1.6">
+        <figure class="media media--clip" data-video="assets/video/assistant_edit.mp4" data-poster="assets/img/assistant_edit.webp">
+          <img src="assets/img/assistant_edit.webp" alt="A ball renamed to marble in the scene tree, found by its new name, and the rename undone" width="1280" height="800" loading="lazy" decoding="async">
+        </figure>
+        <ol class="clip__commands" aria-label="Typed commands"><li>Rename ball_3 to marble.</li><li>Find the marble.</li><li>Undo that.</li></ol>
+        <p class="clip__caption"><strong>Edit</strong> Edits land in the scene graph and can be undone.</p>
+      </div>
+      <div class="clip" style="--ratio: 1.6">
+        <figure class="media media--clip" data-video="assets/video/assistant_question.mp4" data-poster="assets/img/assistant_question.webp">
+          <img src="assets/img/assistant_question.webp" alt="The Assistant asking which of three balls is meant, then pushing the one named" width="1280" height="800" loading="lazy" decoding="async">
+        </figure>
+        <ol class="clip__commands" aria-label="Typed commands"><li>Push the ball hard to the left.</li><li>ball_3</li></ol>
+        <p class="clip__caption"><strong>It asks when it is not sure</strong> Three balls fit, so it asks which one before it moves anything.</p>
+      </div>
+    </div>
+    <p class="clips__note">Recorded in the app at normal speed, one run per clip. The Assistant reads English only and can get things wrong. Scene edits can be undone; <em>Reset</em> takes back pushes and moves.</p>
   </section>
 
   <section class="section" id="recordings" aria-labelledby="recordings-title">
@@ -263,14 +329,14 @@
             <img src="assets/img/app_icon.svg" alt="" width="40" height="40">
             <div>
               <p class="download__product">PhaseTransition for Windows</p>
-              <p class="download__version" data-release-version>Latest release</p>
+              <p class="download__version" data-release-version>Version 0.3.0</p>
             </div>
           </div>
           <a class="button button--primary button--block" href="https://github.com/chanchoen/PhaseTransition/releases/latest" data-download>Download for Windows (x64)</a>
           <dl class="download__facts">
-            <div><dt>Installer</dt><dd data-release-size>—</dd></div>
-            <div><dt>Released</dt><dd data-release-date>—</dd></div>
-            <div class="download__sha"><dt>SHA-256</dt><dd><code data-release-sha>On the release page</code></dd></div>
+            <div><dt>Installer</dt><dd data-release-size>845 MB</dd></div>
+            <div><dt>Released</dt><dd data-release-date>December 23, 2026</dd></div>
+            <div class="download__sha"><dt>SHA-256</dt><dd><code data-release-sha>be5ddfd0dcecad8c799475f195dd0a10adf2ae28d77ead88feed0677157d943e</code><button class="button button--secondary button--small" type="button" data-copy-sha aria-live="polite" hidden>Copy</button></dd></div>
           </dl>
         </div>
         <div class="card download__card" data-platform="mac">
@@ -278,14 +344,14 @@
             <img src="assets/img/app_icon.svg" alt="" width="40" height="40">
             <div>
               <p class="download__product">PhaseTransition for macOS</p>
-              <p class="download__version" data-release-version>Latest release</p>
+              <p class="download__version" data-release-version>Version 0.2.0</p>
             </div>
           </div>
-          <a class="button button--primary button--block" href="https://github.com/chanchoen/PhaseTransition/releases/latest" data-download-mac>Download for macOS (Apple silicon)</a>
+          <a class="button button--primary button--block" href="https://github.com/chanchoen/PhaseTransition/releases" data-download-mac>Download for macOS (Apple silicon)</a>
           <dl class="download__facts">
-            <div><dt>Installer</dt><dd data-release-size>—</dd></div>
-            <div><dt>Released</dt><dd data-release-date>—</dd></div>
-            <div class="download__sha"><dt>SHA-256</dt><dd><code data-release-sha>On the release page</code></dd></div>
+            <div><dt>Installer</dt><dd data-release-size>889 MB</dd></div>
+            <div><dt>Released</dt><dd data-release-date>December 14, 2026</dd></div>
+            <div class="download__sha"><dt>SHA-256</dt><dd><code data-release-sha>25cf284ed5eb748ebeaccaa9a5405e16021a3c2955960ec2257adc2e8a4b069d</code><button class="button button--secondary button--small" type="button" data-copy-sha aria-live="polite" hidden>Copy</button></dd></div>
           </dl>
         </div>
         <p class="download__more"><a href="https://github.com/chanchoen/PhaseTransition/releases/latest" data-repo-link="releases/latest">Release page</a> · <a href="https://github.com/chanchoen/PhaseTransition/releases" data-repo-link="releases">All releases</a></p>
@@ -315,47 +381,12 @@
     </div>
   </section>
 
-  <section class="section" id="releases" aria-labelledby="releases-title">
-    <div class="section__head">
-      <h2 id="releases-title">Release notes</h2>
-    </div>
-    <div class="releases" data-releases>
-      <article class="release card">
-        <header class="release__head"><h3>0.2.0</h3></header>
-        <p>Windows 10/11 x64; macOS 15.5 or later on Apple silicon.</p>
-        <ul class="list">
-          <li>Capture: camera poses are solved by the app's own structure from motion on the GPU. COLMAP is no longer part of the app, and Pose Solve is much faster on long captures.</li>
-          <li>Reconstruction: a depth model (Depth Anything 3 Small) turns the solved views into a dense point cloud that starts the Gaussians; a new trainer optimizes them faster.</li>
-          <li>Scene graph: objects are placed in 3D through that point cloud. Relations come from a smaller local language model, LFM3-VL-2B: an optional 1.2 GB download during installation instead of 5 GB.</li>
-          <li>Simulation: colliders are built from the space no photo saw through, as boxes that do not overlap, and objects start at rest where they were captured. Estimate Physics names each object's material from its photo and sets its density and friction, and you can change the material. Relations can become joints. While a simulation plays you can push and move objects, or ask the Assistant in English. Move To shows the target as a sky-blue copy of the object with an arrow from it, and the objects a fixed joint holds to it move with it.</li>
-          <li>Sensors: place camera, depth and lidar sensors in the viewport; the selected sensor's view is drawn in its tag. Record Video saves what the viewport shows as an MP4, with the sensor's view in a second file.</li>
-          <li>Viewport: hovering an object shows its mask, and the capture's cameras can be hovered and clicked. The splats no longer drop to a coarse level while an object is moved.</li>
-          <li>Projects: step results stay in memory until you save, so runs start and finish sooner.</li>
-          <li>macOS: the renderer stays on Vulkan through the bundled MoltenVK driver, and its Metal shaders are now compiled with fast math, which shortens Gaussian optimization.</li>
-        </ul>
-      </article>
-      <article class="release card">
-        <header class="release__head"><h3>0.1.0</h3><span class="release__tag">First release</span></header>
-        <p>First public release (Windows 10/11 x64; macOS 15.5 or later on Apple silicon).</p>
-        <ul class="list">
-          <li>Capture: video, photo and E57 input; keyframe extraction and camera pose estimation.</li>
-          <li>Reconstruction: Gaussian Splatting optimization on the GPU.</li>
-          <li>Scene graph: objects found from a text prompt and placed in 3D; relations between objects from a local language model (optional 5 GB download during installation, on both platforms).</li>
-          <li>Simulation: physics with articulated bodies, robots and sensors, scenarios and recordings.</li>
-          <li>Export: USD scenes for Isaac Sim.</li>
-        </ul>
-      </article>
-    </div>
-    <p class="releases__all"><a href="https://github.com/chanchoen/PhaseTransition/releases" data-repo-link="releases">All releases</a></p>
-  </section>
-
   <section class="section" id="credits" aria-labelledby="credits-title">
     <div class="section__head">
       <h2 id="credits-title">Built on</h2>
       <p class="section__lede">This project stands on a lot of open work. Thanks to everyone behind it.</p>
     </div>
     <ul class="credits">
-      <li><strong>COLMAP</strong><span>pose formats and matching rules</span></li>
       <li><strong>llama.cpp</strong><span>on-device inference</span></li>
       <li><strong>ONNX Runtime</strong><span>on-device inference</span></li>
       <li><strong>PhysX</strong><span>physics</span></li>
