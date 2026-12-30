@@ -120,17 +120,24 @@
       </div>
       <dl class="bench__bars">
         <div class="bench__row">
-          <dt><span class="bench__name">Pose Solve</span><span class="bench__detail">camera poses from the photos: features, matching, bundle adjustment</span></dt>
+          <dt><span class="bench__name">Pose Solve</span><span class="bench__detail">camera poses from the photos: reading, features, matching, bundle adjustment</span></dt>
           <dd>
-            <span class="bench__platform" style="--share: 0.278"><span class="bench__os">Windows</span><span class="bench__bar" aria-hidden="true"></span><span class="bench__time">37.3 s</span></span>
-            <span class="bench__platform bench__platform--mac" style="--share: 0.702"><span class="bench__os">macOS</span><span class="bench__bar" aria-hidden="true"></span><span class="bench__time">94.3 s</span></span>
+            <span class="bench__platform" style="--share: 0.248"><span class="bench__os">Windows</span><span class="bench__bar" aria-hidden="true"></span><span class="bench__time">24.3 s</span></span>
+            <span class="bench__platform bench__platform--mac" style="--share: 0.386"><span class="bench__os">macOS</span><span class="bench__bar" aria-hidden="true"></span><span class="bench__time">37.8 s</span></span>
           </dd>
         </div>
         <div class="bench__row">
-          <dt><span class="bench__name">Gaussian Splatting</span><span class="bench__detail">depth estimation, initialization, 10 iterations per photo (at least 5,000)</span></dt>
+          <dt><span class="bench__name">Depth Estimation</span><span class="bench__detail">a depth map for each photo, fitted to the solved points</span></dt>
           <dd>
-            <span class="bench__platform" style="--share: 0.410"><span class="bench__os">Windows</span><span class="bench__bar" aria-hidden="true"></span><span class="bench__time">55.1 s</span></span>
-            <span class="bench__platform bench__platform--mac" style="--share: 1"><span class="bench__os">macOS</span><span class="bench__bar" aria-hidden="true"></span><span class="bench__time">134.3 s</span></span>
+            <span class="bench__platform" style="--share: 0.09"><span class="bench__os">Windows</span><span class="bench__bar" aria-hidden="true"></span><span class="bench__time">8.8 s</span></span>
+            <span class="bench__platform bench__platform--mac" style="--share: 0.113"><span class="bench__os">macOS</span><span class="bench__bar" aria-hidden="true"></span><span class="bench__time">11.1 s</span></span>
+          </dd>
+        </div>
+        <div class="bench__row">
+          <dt><span class="bench__name">Gaussian Splatting</span><span class="bench__detail">initialization, 10 iterations per photo (at least 5,000), held-out check</span></dt>
+          <dd>
+            <span class="bench__platform" style="--share: 0.398"><span class="bench__os">Windows</span><span class="bench__bar" aria-hidden="true"></span><span class="bench__time">39.0 s</span></span>
+            <span class="bench__platform bench__platform--mac" style="--share: 1"><span class="bench__os">macOS</span><span class="bench__bar" aria-hidden="true"></span><span class="bench__time">98.0 s</span></span>
           </dd>
         </div>
       </dl>
@@ -139,11 +146,11 @@
           <tr><td></td><th scope="col">Photos registered</th><th scope="col">PSNR</th><th scope="col">SSIM</th><th scope="col">Gaussians</th></tr>
         </thead>
         <tbody>
-          <tr><th scope="row">Windows</th><td>185 / 185</td><td>27.74 dB</td><td>0.860</td><td>749,997</td></tr>
-          <tr><th scope="row">macOS</th><td>185 / 185</td><td>27.76 dB</td><td>0.860</td><td>749,790</td></tr>
+          <tr><th scope="row">Windows</th><td>185 / 185</td><td>27.63 dB</td><td>0.858</td><td>749,986</td></tr>
+          <tr><th scope="row">macOS</th><td>185 / 185</td><td>27.62 dB</td><td>0.858</td><td>749,996</td></tr>
         </tbody>
       </table>
-      <p class="bench__note">Measured on Windows 11 (RTX 4070 Laptop 8 GB · Ryzen 9 7945HX · 32 GB) and on macOS 26 (MacBook Pro, Apple M1 Pro · 16 GB), from the photos alone, without app startup. Gaussian Splatting is version 0.2.0. Pose Solve has the faster feature matching that came after 0.2.0; its result is the same. Pose Solve is the app's own structure from motion: SIFT features, matching and the mapper with its bundle adjustment run as Vulkan compute, pair verification on the CPU. Gaussian Splatting is depth estimation, initialization, optimization at Standard quality and the held-out check, on the photos at a long side of 800 px and without the time to load them; every 8th photo is held out (24 views). Dataset: <a href="https://jonbarron.info/mipnerf360/">Mip-NeRF 360</a> (Barron et al., CVPR 2022).</p>
+      <p class="bench__note">Measured on Windows 11 (RTX 4070 Laptop 8 GB · Ryzen 9 7945HX · 32 GB) and on macOS 26 (MacBook Pro, Apple M1 Pro · 16 GB), from the photos alone, without app startup. Both platforms show version 0.3.1, the development version after the published 0.3.0, and each time is the median of three runs. Pose Solve is the app's own structure from motion: SIFT features, matching and the mapper with its bundle adjustment run as Vulkan compute, pair verification on the CPU. It finds features on the photos at a long side of 800 px. Depth Estimation runs Depth Anything 3 Small. Gaussian Splatting is initialization, optimization at Standard quality and the held-out check, on the photos at a long side of 800 px and without the time to load them; every 8th photo is held out (24 views). Dataset: <a href="https://jonbarron.info/mipnerf360/">Mip-NeRF 360</a> (Barron et al., CVPR 2022).</p>
     </div>
     <div class="bench__source card">
       <p><strong>Open source.</strong> The reconstruction steps (structure from motion, dense points and Gaussian Splatting training on Vulkan compute) are on GitHub under Apache-2.0.</p>

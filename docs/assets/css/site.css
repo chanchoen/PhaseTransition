@@ -393,7 +393,7 @@ html:has(.viewer[open]) { overflow: hidden; }
 }
 .footer__about { display: flex; flex-direction: column; gap: 4px; }
 
-@media (max-width: 960px) {
+@media (max-width: 1100px) {
   /* The sections are a second row that scrolls sideways; its end fades where more follows. */
   :root { --nav-h: 96px; }
   .nav__inner { flex-wrap: wrap; align-content: center; gap: 2px 24px; }
@@ -405,6 +405,9 @@ html:has(.viewer[open]) { overflow: hidden; }
   .nav__links::-webkit-scrollbar { display: none; }
   .nav__links a { flex: none; padding: 8px 10px; }
   .nav__inner > .button { margin-left: auto; }
+}
+
+@media (max-width: 960px) {
   .download { grid-template-columns: 1fr; gap: 32px; }
   .part, .part--flip { grid-template-columns: 1fr; gap: 20px; }
   .part--flip .media { order: 0; }

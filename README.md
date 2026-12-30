@@ -22,12 +22,12 @@
 
 ## Performance
 
-185 photos of the [Mip-NeRF 360](https://jonbarron.info/mipnerf360/) *garden*, from the photos alone:
+185 photos of the [Mip-NeRF 360](https://jonbarron.info/mipnerf360/) *garden*, from the photos alone, with version 0.3.1 (the development version after the published 0.3.0):
 
-| | Pose Solve | Gaussian Splatting | PSNR | SSIM | Gaussians |
-|:---|---:|---:|---:|---:|---:|
-| Windows, RTX 4070 Laptop GPU (8 GB) | 37.3 s | 55.1 s | 27.74 dB | 0.860 | 749,997 |
-| macOS, Apple M1 Pro | 94.3 s | 134.3 s | 27.76 dB | 0.860 | 749,790 |
+| | Pose Solve | Depth Estimation | Gaussian Splatting | PSNR | SSIM | Gaussians |
+|:---|---:|---:|---:|---:|---:|---:|
+| Windows, RTX 4070 Laptop GPU (8 GB) | 24.3 s | 8.8 s | 39.0 s | 27.63 dB | 0.858 | 749,986 |
+| macOS, Apple M1 Pro | 37.8 s | 11.1 s | 98.0 s | 27.62 dB | 0.858 | 749,996 |
 
 It runs on Vulkan, so it does not need CUDA. The [project page](https://chanchoen.github.io/PhaseTransition/#demo) says how this was measured. The reconstruction steps are open source: [phase_reconstruction](https://github.com/chanchoen/phase_reconstruction) (C++, Apache-2.0).
 
