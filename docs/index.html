@@ -27,7 +27,7 @@
     "description": "A desktop app that reconstructs a real space with Gaussian Splatting, builds a 3D scene graph of the objects in it, and runs a physics simulation with robots and camera, depth and lidar sensors in the result. An assistant takes commands in plain English, with a language model that runs on the computer.",
     "applicationCategory": "MultimediaApplication",
     "operatingSystem": "Windows 10, Windows 11, macOS 15.5",
-    "softwareVersion": "0.3.0",
+    "softwareVersion": "0.3.1",
     "downloadUrl": "https://github.com/chanchoen/PhaseTransition/releases/latest",
     "image": "https://chanchoen.github.io/PhaseTransition/assets/img/scene_graph.webp",
     "screenshot": "https://chanchoen.github.io/PhaseTransition/assets/img/reconstruction.webp",
@@ -70,6 +70,7 @@
       <a href="#simulation">Simulation</a>
       <a href="#assistant">Assistant</a>
       <a href="#recordings">Recordings</a>
+      <a href="manual.html">User Manual</a>
     </nav>
     <a class="button button--secondary button--small" href="#download">Download</a>
   </div>
@@ -150,7 +151,7 @@
           <tr><th scope="row">macOS</th><td>185 / 185</td><td>27.62 dB</td><td>0.858</td><td>749,996</td></tr>
         </tbody>
       </table>
-      <p class="bench__note">Measured on Windows 11 (RTX 4070 Laptop 8 GB · Ryzen 9 7945HX · 32 GB) and on macOS 26 (MacBook Pro, Apple M1 Pro · 16 GB), from the photos alone, without app startup. Both platforms show version 0.3.1, the development version after the published 0.3.0, and each time is the median of three runs. Pose Solve is the app's own structure from motion: SIFT features, matching and the mapper with its bundle adjustment run as Vulkan compute, pair verification on the CPU. It finds features on the photos at a long side of 800 px. Depth Estimation runs Depth Anything 3 Small. Gaussian Splatting is initialization, optimization at Standard quality and the held-out check, on the photos at a long side of 800 px and without the time to load them; every 8th photo is held out (24 views). Dataset: <a href="https://jonbarron.info/mipnerf360/">Mip-NeRF 360</a> (Barron et al., CVPR 2022).</p>
+      <p class="bench__note">Measured on Windows 11 (RTX 4070 Laptop 8 GB · Ryzen 9 7945HX · 32 GB) and on macOS 26 (MacBook Pro, Apple M1 Pro · 16 GB), from the photos alone, without app startup. Both platforms show version 0.3.1, and each time is the median of three runs. Pose Solve is the app's own structure from motion: SIFT features, matching and the mapper with its bundle adjustment run as Vulkan compute, pair verification on the CPU. It finds features on the photos at a long side of 800 px. Depth Estimation runs Depth Anything 3 Small. Gaussian Splatting is initialization, optimization at Standard quality and the held-out check, on the photos at a long side of 800 px and without the time to load them; every 8th photo is held out (24 views). Dataset: <a href="https://jonbarron.info/mipnerf360/">Mip-NeRF 360</a> (Barron et al., CVPR 2022).</p>
     </div>
     <div class="bench__source card">
       <p><strong>Open source.</strong> The reconstruction steps (structure from motion, dense points and Gaussian Splatting training on Vulkan compute) are on GitHub under Apache-2.0.</p>
@@ -336,14 +337,14 @@
             <img src="assets/img/app_icon.svg" alt="" width="40" height="40">
             <div>
               <p class="download__product">PhaseTransition for Windows</p>
-              <p class="download__version" data-release-version>Version 0.3.0</p>
+              <p class="download__version" data-release-version>Version 0.3.1</p>
             </div>
           </div>
           <a class="button button--primary button--block" href="https://github.com/chanchoen/PhaseTransition/releases/latest" data-download>Download for Windows (x64)</a>
           <dl class="download__facts">
-            <div><dt>Installer</dt><dd data-release-size>845 MB</dd></div>
-            <div><dt>Released</dt><dd data-release-date>December 23, 2026</dd></div>
-            <div class="download__sha"><dt>SHA-256</dt><dd><code data-release-sha>be5ddfd0dcecad8c799475f195dd0a10adf2ae28d77ead88feed0677157d943e</code><button class="button button--secondary button--small" type="button" data-copy-sha aria-live="polite" hidden>Copy</button></dd></div>
+            <div><dt>Installer</dt><dd data-release-size>844 MB</dd></div>
+            <div><dt>Released</dt><dd data-release-date>December 30, 2026</dd></div>
+            <div class="download__sha"><dt>SHA-256</dt><dd><code data-release-sha>ebe27caa2964b6da86193240470165955a920817cd65825c59f5c3e9cb691dfe</code><button class="button button--secondary button--small" type="button" data-copy-sha aria-live="polite" hidden>Copy</button></dd></div>
           </dl>
         </div>
         <div class="card download__card" data-platform="mac">
@@ -383,6 +384,7 @@
           <li>The installer downloads the AI model (about 1.2 GB) for relations, the Assistant and material estimates unless you clear <em>AI model</em> under <em>Customize</em>; everything else works without it. To add it later, run the installer again.</li>
           <li>To uninstall, move the app to the Trash and, if you downloaded the model, delete <em>/Library/Application Support/PhaseTransition</em>; your projects stay.</li>
         </ul>
+        <p>The <a href="manual.html">User Manual</a> explains the installation and every stage of the app, step by step.</p>
         <p>Free to use for non-commercial purposes. See the <a href="legal/EULA.txt">license</a>.</p>
       </div>
     </div>

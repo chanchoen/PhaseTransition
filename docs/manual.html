@@ -1,0 +1,922 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PhaseTransition User Manual</title>
+  <meta name="description" content="How to install PhaseTransition, rebuild a real place from a video, find its objects and simulate it with physics, robots and sensors, step by step.">
+  <link rel="canonical" href="https://chanchoen.github.io/PhaseTransition/manual.html">
+  <meta property="og:title" content="PhaseTransition User Manual">
+  <meta property="og:description" content="From installing the app to simulating a real place: every stage and feature, step by step.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://chanchoen.github.io/PhaseTransition/manual.html">
+  <meta property="og:site_name" content="PhaseTransition">
+  <meta property="og:image" content="https://chanchoen.github.io/PhaseTransition/assets/img/share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#0B0C0E" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#F4F5F6" media="(prefers-color-scheme: light)">
+  <link rel="icon" href="assets/img/icon_96.png" type="image/png" sizes="96x96">
+  <link rel="icon" href="assets/img/app_icon.svg" type="image/svg+xml" sizes="any">
+  <link rel="apple-touch-icon" href="assets/img/apple_touch_icon.png">
+  <link rel="preload" href="assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/css/manual.css">
+  <script src="assets/js/manual.js" defer></script>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" id="top">
+  <div class="nav__inner">
+    <a class="brand" href="./">
+      <img src="assets/img/app_icon.svg" alt="" width="28" height="28">
+      <span>PhaseTransition</span>
+    </a>
+    <nav class="nav__links" aria-label="Pages">
+      <a href="./">Overview</a>
+      <a href="#top" aria-current="true">User Manual</a>
+    </nav>
+    <a class="button button--secondary button--small" href="./#download">Download</a>
+  </div>
+</header>
+
+<div class="manual">
+  <details class="toc" open>
+    <summary>Contents</summary>
+    <nav aria-label="Contents">
+      <h2>Getting started</h2>
+      <ul>
+        <li><a href="#what-it-does">What it does</a></li>
+        <li><a href="#install">Install</a></li>
+        <li><a href="#first-start">First start</a></li>
+        <li><a href="#quick-start">Quick start</a></li>
+      </ul>
+      <h2>The app</h2>
+      <ul>
+        <li><a href="#window">The window</a></li>
+        <li><a href="#viewport">Viewport</a></li>
+        <li><a href="#running">Run a stage</a></li>
+        <li><a href="#projects">Projects</a></li>
+      </ul>
+      <h2>Reconstruction</h2>
+      <ul>
+        <li><a href="#sources">Add sources</a></li>
+        <li><a href="#reconstruct">Reconstruct</a></li>
+        <li><a href="#set-scale">Set the scale</a></li>
+        <li><a href="#find-objects">Find objects</a></li>
+        <li><a href="#scene-graph">Edit the Scene Graph</a></li>
+        <li><a href="#relations">Relations</a></li>
+      </ul>
+      <h2>Simulation</h2>
+      <ul>
+        <li><a href="#structure">Structure</a></li>
+        <li><a href="#physics">Physics</a></li>
+        <li><a href="#play">Play the simulation</a></li>
+        <li><a href="#robots-sensors">Robots and sensors</a></li>
+        <li><a href="#scenarios">Scenarios and records</a></li>
+      </ul>
+      <h2>More</h2>
+      <ul>
+        <li><a href="#assistant">Assistant</a></li>
+        <li><a href="#export">Export</a></li>
+        <li><a href="#shortcuts">Keyboard shortcuts</a></li>
+        <li><a href="#preferences">Preferences and Diagnostics</a></li>
+        <li><a href="#troubleshooting">Troubleshooting</a></li>
+        <li><a href="#limits">Limits and planned features</a></li>
+      </ul>
+    </nav>
+  </details>
+
+  <main class="manual__body" id="main">
+    <h1>User Manual</h1>
+    <p class="manual__lead">From installing the app to simulating a real place, one stage at a time.</p>
+    <p class="manual__version">For the latest version of PhaseTransition on Windows and macOS.</p>
+
+    <section class="chapter" id="what-it-does" aria-labelledby="what-it-does-title">
+      <h2 id="what-it-does-title">What it does</h2>
+      <p>PhaseTransition turns a video or photos of a real place into a scene you can simulate. It rebuilds the place in 3D, finds the objects in it, works out how they relate, gives them colliders and joints, and runs physics on them with robots and sensors.</p>
+      <p>Everything runs on your computer. Your pictures, projects and questions are not sent anywhere. The app opens a web page in your browser only when you ask for one: the latest release, a problem report or the demo data.</p>
+      <p>The work goes through seven stages in two parts. Each stage reads what the stage before it made.</p>
+      <div class="stages">
+        <div>
+          <h3><b class="ui">Reconstruction</b></h3>
+          <ol>
+            <li><b class="ui">Reconstruction</b>: a video or photos become a 3D scene made of Gaussians, small soft spots of colour. A scene of this kind is also called splats.</li>
+            <li><b class="ui">Spatial Graph</b>: the scene is separated into Objects and Parts, grouped by Room.</li>
+            <li><b class="ui">Relation Graph</b>: the relations between them, such as <em>supports</em> or <em>hinge of</em>.</li>
+          </ol>
+        </div>
+        <div>
+          <h3><b class="ui">Simulation</b></h3>
+          <ol>
+            <li><b class="ui">Structure</b>: colliders for the bodies and joints between them.</li>
+            <li><b class="ui">Physics</b>: mass, friction and gravity, checked and ready to play.</li>
+            <li><b class="ui">Robots &amp; Sensors</b>: optional. Robots, props, cameras and lidar.</li>
+            <li><b class="ui">Scenarios &amp; Records</b>: repeated runs with a goal, and their records.</li>
+          </ol>
+        </div>
+      </div>
+      <p>You can stop after any stage. A 3D scene is useful without a simulation, and a scene graph is useful without robots.</p>
+    </section>
+
+    <section class="chapter" id="install" aria-labelledby="install-title">
+      <h2 id="install-title">Install</h2>
+      <h3 id="requirements">Requirements</h3>
+      <ul>
+        <li>Windows 10 or 11, 64-bit, with a GPU that has a Vulkan 1.3 driver.</li>
+        <li>Or macOS 15.5 or later on a Mac with Apple silicon (M1 or later).</li>
+        <li>About 4 GB of free disk space with the AI model, and more for your projects.</li>
+      </ul>
+      <p>Download the installer from the <a href="./#download">Download</a> section of the project page or from <a href="https://github.com/chanchoen/PhaseTransition/releases">GitHub Releases</a>. The project page lists the SHA-256 of each file, so you can check a download before you open it.</p>
+      <h3 id="ai-model">The AI model</h3>
+      <p>One part is a separate download of about 1.2 GB: a language model that runs on your computer. Three things use it: <b class="ui">Infer Relations</b>, the Assistant, and the material and mass estimates in <b class="ui">Structure</b>. Everything else works without it, and you can add it later.</p>
+      <h3 id="install-windows">Windows</h3>
+      <ol>
+        <li>Open the installer. It is not code-signed, so Windows SmartScreen may warn. Choose <em>More info</em>, then <em>Run anyway</em>.</li>
+        <li>Setup asks whether to download the AI model now. Choose Yes, or No to skip it.</li>
+        <li>Start PhaseTransition from the Start menu. It is installed for your user account only.</li>
+      </ol>
+      <p>To add the AI model later, open <em>PhaseTransition - Download AI Model</em> in the Start menu.</p>
+      <h3 id="install-macos">macOS</h3>
+      <ol>
+        <li>Open the installer package. It is not signed or notarized, so macOS may block it. Open <em>System Settings → Privacy &amp; Security</em> and choose <em>Open Anyway</em>.</li>
+        <li>The installer downloads the AI model too. To skip it, choose <em>Customize</em> and clear <em>AI model</em>.</li>
+        <li>Open PhaseTransition from <em>Applications</em>.</li>
+      </ol>
+      <p>To add the AI model later, run the installer again with <em>AI model</em> chosen.</p>
+      <h3 id="update">Update</h3>
+      <p>The app does not update itself. Choose <b class="ui">Help › Check for Updates…</b> to open the page of the latest release, then download and run its installer. Your projects and preferences stay.</p>
+      <h3 id="uninstall">Uninstall</h3>
+      <ul>
+        <li><strong>Windows:</strong> <em>Settings → Apps</em>. This also removes the AI model.</li>
+        <li><strong>macOS:</strong> move the app to the Trash. If you installed the AI model, also delete <em>/Library/Application Support/PhaseTransition</em>.</li>
+      </ul>
+      <p>Your projects are ordinary files in the folders where you saved them. Uninstalling does not delete them.</p>
+    </section>
+
+    <section class="chapter" id="first-start" aria-labelledby="first-start-title">
+      <h2 id="first-start-title">First start</h2>
+      <p>The app opens on the start screen. There are three ways in:</p>
+      <figure class="shot shot--half">
+        <img src="assets/img/manual/start.webp" alt="The start screen with the cards Start from Video, Start from Image Folder and Open Project, and the buttons New Empty Project and Try the Kitchen Demo" width="1084" height="508" loading="lazy" decoding="async">
+      </figure>
+      <ul>
+        <li><b class="ui">Start from Video…</b> for a video that walks around the scene.</li>
+        <li><b class="ui">Start from Image Folder…</b> for photos, or for a folder that already has camera poses.</li>
+        <li><b class="ui">Open Project…</b> for a project you made before. Your last five projects are listed under <b class="ui">Recent</b>.</li>
+      </ul>
+      <p>You can also drop a video or a folder of photos anywhere on the window. <b class="ui">New Empty Project</b> opens a project with nothing in it, and <b class="ui">Try the Kitchen Demo</b> helps you get a sample scene.</p>
+      <p>The first time, the start screen also asks for a <b class="ui">Theme</b> and for <b class="ui">Navigation</b>, the way the mouse moves the camera. Choose <b class="ui">Isaac-compatible</b> if you are used to Isaac Sim, and <b class="ui">PhaseTransition</b> if not. <a href="#viewport-navigation">Move the camera</a> shows the difference. You can change both later in <b class="ui">File › Preferences</b>.</p>
+      <div class="note"><p>If a red band says that the engine did not load or that the viewport could not start the GPU, no stage can run. See <a href="#troubleshooting">Troubleshooting</a>.</p></div>
+    </section>
+
+    <section class="chapter" id="quick-start" aria-labelledby="quick-start-title">
+      <h2 id="quick-start-title">Quick start</h2>
+      <p>This is the whole path once, from a video to a simulation. Each step links to its section.</p>
+      <ol>
+        <li><strong>Add a video.</strong> Choose <b class="ui">Start from Video…</b> and pick the file. The <b class="ui">Import</b> panel shows what was found. Press the orange Add button. (<a href="#sources">Add sources</a>)</li>
+        <li><strong>Reconstruct.</strong> Choose <b class="ui">Reconstruct</b> at the right end of the toolbar. The viewport shows the scene as it is learned. (<a href="#reconstruct">Reconstruct</a>)</li>
+        <li><strong>Set the scale.</strong> A video does not say how big things are. Open the search at the top (<kbd>⌘K</kbd> / <kbd>Ctrl+K</kbd>), choose <b class="ui">Set Scale…</b>, click both ends of something you can measure, and type its length. (<a href="#set-scale">Set the scale</a>)</li>
+        <li><strong>Find the objects.</strong> Open <b class="ui">Spatial Graph</b>, type what is in the scene, such as <em>table</em> and <em>chair</em>, and choose <b class="ui">Find Instances</b>. (<a href="#find-objects">Find objects</a>)</li>
+        <li><strong>Infer the relations.</strong> Open <b class="ui">Relation Graph</b> and choose <b class="ui">Infer Relations</b>. (<a href="#relations">Relations</a>)</li>
+        <li><strong>Make it physical.</strong> Switch to <b class="ui">Simulation</b> at the top of the window. In <b class="ui">Structure</b> choose <b class="ui">Estimate Joints</b>, then in <b class="ui">Physics</b> choose <b class="ui">Build Physics Scene</b>. (<a href="#structure">Structure</a>, <a href="#physics">Physics</a>)</li>
+        <li><strong>Play.</strong> Press <b class="ui">Play</b> at the top of the window. (<a href="#play">Play the simulation</a>)</li>
+        <li><strong>Save.</strong> Choose <b class="ui">File › Save</b>. (<a href="#projects">Projects</a>)</li>
+      </ol>
+      <h3 id="kitchen-demo">Without your own video: the Kitchen Demo</h3>
+      <figure class="shot shot--half">
+        <img src="assets/img/manual/kitchen_demo.webp" alt="The Kitchen Demo text on the start screen with the buttons Start with kitchen, Choose Kitchen Folder, Open Download Page and Close" width="1096" height="440" loading="lazy" decoding="async">
+      </figure>
+      <ol>
+        <li>On the start screen choose <b class="ui">Try the Kitchen Demo</b>, then <b class="ui">Open Download Page</b>. The page belongs to the authors of the Mip-NeRF 360 dataset. The download is about 12.5 GB and holds nine scenes.</li>
+        <li>Unzip it, press <b class="ui">Choose Kitchen Folder…</b> and pick the folder named <em>kitchen</em>.</li>
+        <li>The app makes a project with the object names already filled in and waits in the <b class="ui">Import</b> panel. Add the photos, then run <b class="ui">Reconstruct</b>, <b class="ui">Find Instances</b> and <b class="ui">Infer Relations</b> in turn.</li>
+      </ol>
+      <p>On a laptop with an RTX 4070 the three runs take about 2, 4 and 3 minutes. The pictures in this manual show this scene (Barron et al., Mip-NeRF 360, CVPR 2022).</p>
+    </section>
+
+    <section class="chapter" id="window" aria-labelledby="window-title">
+      <h2 id="window-title">The window</h2>
+      <figure class="shot">
+        <div class="shot__frame">
+          <img src="assets/img/manual/window.webp" alt="The PhaseTransition window with the kitchen scene open in Spatial Graph, its areas numbered 1 to 7" width="2000" height="1154" decoding="async">
+          <span class="shot__mark" style="left: 37%; top: 2.1%" aria-hidden="true">1</span>
+          <span class="shot__mark" style="left: 56%; top: 6.5%" aria-hidden="true">2</span>
+          <span class="shot__mark" style="left: 12%; top: 78%" aria-hidden="true">3</span>
+          <span class="shot__mark" style="left: 39%; top: 46%" aria-hidden="true">4</span>
+          <span class="shot__mark" style="left: 75%; top: 66.8%" aria-hidden="true">5</span>
+          <span class="shot__mark" style="left: 95.5%; top: 82%" aria-hidden="true">6</span>
+          <span class="shot__mark" style="left: 73%; top: 98%" aria-hidden="true">7</span>
+        </div>
+      </figure>
+      <ol>
+        <li><strong>Header.</strong> The menus, the search (<b class="ui">Command Palette</b>), <b class="ui">Ask the scene</b>, the switch between <b class="ui">Reconstruction</b> and <b class="ui">Simulation</b>, the project name and the <b class="ui">Log</b>. In <b class="ui">Simulation</b> it also holds <b class="ui">Reset</b>, <b class="ui">Play</b> and <b class="ui">Step</b>.</li>
+        <li><strong>Stage bar.</strong> The stages of the chosen part, each with its state. Click a stage to open it. The right end counts what the project holds.</li>
+        <li><strong>Scene.</strong> The Scene Graph: Rooms, Objects and Parts as a tree. Search it, or show only what you <b class="ui">Edited</b>.</li>
+        <li><strong>Viewport.</strong> The scene in 3D.</li>
+        <li><strong>Stage view.</strong> The tools and lists of the open stage. Its main command is always at the right end of the toolbar.</li>
+        <li><strong>Properties.</strong> The values of what you selected. Under them is the stage's <b class="ui">Result</b>, and <b class="ui">Issues</b> when something needs you.</li>
+        <li><strong>Footer.</strong> The run in progress. Click it for <b class="ui">Progress</b>.</li>
+      </ol>
+      <p>Drag the borders to resize the areas. The small button in the corner of an area folds it; <b class="ui">Toggle Scene</b>, <b class="ui">Toggle Properties</b> and <b class="ui">Toggle Stage View</b> do the same from the keyboard. <b class="ui">Maximize Viewport</b> hides everything around the viewport.</p>
+      <h3 id="menus">Menus</h3>
+      <div class="table"><table>
+        <thead><tr><th>Menu</th><th>Commands</th></tr></thead>
+        <tbody>
+          <tr><th><b class="ui">File</b></th><td><b class="ui">New Project</b>, <b class="ui">Open Project…</b>, <b class="ui">Open Recent</b>, <b class="ui">Save</b>, <b class="ui">Save As…</b>, <b class="ui">Revert to Saved</b>, <b class="ui">Discard Unread Parts…</b>, <b class="ui">Import</b>, <b class="ui">Export</b>, <b class="ui">Preferences</b>, <b class="ui">Close Project</b>. The <b class="ui">Kitchen Demo…</b> is here too.</td></tr>
+          <tr><th><b class="ui">Edit</b></th><td><b class="ui">Undo</b>, <b class="ui">Redo</b>, <b class="ui">Delete</b>, <b class="ui">Select All</b>, <b class="ui">Clear Selection</b></td></tr>
+          <tr><th><b class="ui">Help</b></th><td><b class="ui">Keyboard Shortcuts</b>, <b class="ui">Command Palette</b>, <b class="ui">Planned Features</b>, <b class="ui">Diagnostics</b>, <b class="ui">Report a Problem…</b>, <b class="ui">Check for Updates…</b></td></tr>
+        </tbody>
+      </table></div>
+      <h3 id="palette">Find a command</h3>
+      <figure class="shot shot--half">
+        <img src="assets/img/manual/palette.webp" alt="The Command Palette listing project commands with their shortcuts" width="1298" height="824" loading="lazy" decoding="async">
+      </figure>
+      <p>The <b class="ui">Command Palette</b> (<kbd>⌘K</kbd> / <kbd>Ctrl+K</kbd>) runs any command by name. Type <kbd>@</kbd> to list the stages. A command that cannot run now says why under its name. <b class="ui">Find Entity…</b> (<kbd>⌘F</kbd> / <kbd>Ctrl+F</kbd>) finds an Object by name or class.</p>
+      <p>Keys in this manual are written for macOS first, then for Windows. The most useful ones are in <a href="#shortcuts">Keyboard shortcuts</a>.</p>
+    </section>
+
+    <section class="chapter" id="viewport" aria-labelledby="viewport-title">
+      <h2 id="viewport-title">Viewport</h2>
+      <h3 id="viewport-modes">Modes</h3>
+      <p>The switch at the top left of the viewport chooses what is drawn over the scene. Opening a stage sets the mode that suits it, and you can change it at any time.</p>
+      <div class="table"><table>
+        <thead><tr><th>Mode</th><th>Shows</th><th>Opens with</th></tr></thead>
+        <tbody>
+          <tr><th><b class="ui">View</b></th><td>The scene as it was reconstructed. Nothing is edited here.</td><td><b class="ui">Reconstruction</b>, <b class="ui">Robots &amp; Sensors</b>, <b class="ui">Scenarios &amp; Records</b></td></tr>
+          <tr><th><b class="ui">Graph</b></th><td>Objects in their own colours, the relations between them and the floors of the Rooms. Edit the Scene Graph here.</td><td><b class="ui">Spatial Graph</b>, <b class="ui">Relation Graph</b></td></tr>
+          <tr><th><b class="ui">Physics</b></th><td>Colliders, joints, centres of mass and contacts.</td><td><b class="ui">Structure</b>, <b class="ui">Physics</b></td></tr>
+        </tbody>
+      </table></div>
+      <h3 id="viewport-navigation">Move the camera</h3>
+      <p>Drag to move the camera, click to select. This works in every mode, and with a trackpad as well as with a mouse. The <b class="ui">Navigation Profile</b> in <a href="#preferences-list">Preferences</a> decides what the left and the middle button do.</p>
+      <div class="table"><table>
+        <thead><tr><th>To do this</th><th><b class="ui">PhaseTransition</b></th><th><b class="ui">Isaac-compatible</b></th></tr></thead>
+        <tbody>
+          <tr data-action="mouse.action.orbit"><th>Turn around a point</th><td><span class="gesture"><b class="ui">Left Drag</b></span> or <span class="gesture"><b class="ui">Middle Drag</b></span></td><td><span class="gesture"><kbd>⌥</kbd> / <kbd>Alt</kbd> <b class="ui">Left Drag</b></span></td></tr>
+          <tr data-action="mouse.action.pan"><th>Move the view sideways, up or down</th><td><span class="gesture"><kbd>⇧</kbd> / <kbd>Shift</kbd> <b class="ui">Left Drag</b></span></td><td><span class="gesture"><b class="ui">Middle Drag</b></span></td></tr>
+          <tr data-action="mouse.action.pan"><th>The same on a Mac trackpad</th><td colspan="2"><span class="gesture" data-only="mac"><b class="ui">Two-Finger Scroll</b></span>, in both</td></tr>
+          <tr data-action="mouse.action.zoom"><th>Come closer or move away</th><td colspan="2"><span class="gesture"><b class="ui">Wheel</b></span> or <span class="gesture"><b class="ui">Pinch</b></span>, in both</td></tr>
+          <tr data-action="mouse.action.look"><th>Look around from where you are</th><td colspan="2"><span class="gesture"><b class="ui">Right Drag</b></span>, in both</td></tr>
+          <tr data-action="mouse.action.move"><th>Go forward, back, left or right</th><td colspan="2"><span class="gesture"><b class="ui">Hold W A S D</b></span>, in both</td></tr>
+          <tr data-action="mouse.action.height"><th>Go up or down</th><td colspan="2"><span class="gesture"><b class="ui">Hold E or Q</b></span>, in both</td></tr>
+        </tbody>
+      </table></div>
+      <figure class="shot shot--half">
+        <img src="assets/img/manual/orbit.webp" alt="The kitchen table while the camera turns: a small white ring with a dot marks the point on the placemat that was grabbed" width="1080" height="640" loading="lazy" decoding="async">
+        <figcaption>The ring marks the point the camera turns around.</figcaption>
+      </figure>
+      <ul>
+        <li><strong>Grab what you want to look at.</strong> The camera turns around the point under the pointer. After <b class="ui">Frame Selection</b> it keeps turning around what was framed, even if you grab the wall behind it.</li>
+        <li><strong>Wheel.</strong> Push it away from you to come closer. The camera goes towards what is under the pointer.</li>
+        <li><strong>Keys.</strong> Click in the viewport first. Hold <kbd>⇧</kbd> / <kbd>Shift</kbd> as well to go four times faster, or <kbd>⌥</kbd> / <kbd>Alt</kbd> to go four times slower. Close to a surface the camera moves more slowly.</li>
+        <li><strong>Lost?</strong> Press <kbd>Home</kbd> for <b class="ui">Frame All</b>.</li>
+      </ul>
+      <h3 id="viewport-camera">Camera buttons</h3>
+      <p>The buttons at the top right work in every mode.</p>
+      <div class="table"><table>
+        <thead><tr><th>Button</th><th>What it does</th></tr></thead>
+        <tbody>
+          <tr><th><b class="ui">Frame Selection</b></th><td>Moves the camera to what is selected.</td></tr>
+          <tr><th><b class="ui">Frame All</b></th><td>Shows the whole scene.</td></tr>
+          <tr><th><b class="ui">Reset View</b></th><td>Returns to the first view.</td></tr>
+          <tr><th><b class="ui">Turntable</b></th><td>Turns slowly around the scene until you press it again.</td></tr>
+          <tr><th><b class="ui">Record Video</b></th><td>Records the viewport to an MP4 file. See <a href="#export">Export</a>.</td></tr>
+          <tr><th><b class="ui">More View Options</b></th><td><b class="ui">Full Resolution While Moving</b>, <b class="ui">Show Selection Bounds</b> and <b class="ui">Show Selection Outline</b>.</td></tr>
+        </tbody>
+      </table></div>
+      <p>The row under them turns layers on and off: <b class="ui">Cameras</b> and <b class="ui">Points</b> in Reconstruction, <b class="ui">Colliders</b> and <b class="ui">Joints</b> in Physics mode, <b class="ui">Sensors</b> and the <b class="ui">Success Box</b> in their stages.</p>
+      <h3 id="selection">Select</h3>
+      <p>Click an Object in the viewport or its row in <b class="ui">Scene</b>. Double-click to select a Part inside an Object. Hold <kbd>⌘</kbd> / <kbd>Ctrl</kbd> and click to add or remove one, and right-click for the menu of what is under the pointer. A click on empty space or <kbd>Esc</kbd> clears the selection. While a menu is open, a click only closes the menu.</p>
+      <p>In the <b class="ui">Scene</b> panel, hold <kbd>⇧</kbd> / <kbd>Shift</kbd> and click to select all rows between two. With several selected, a bar at the bottom of the panel offers <b class="ui">Merge</b>, <b class="ui">Group into Zone</b> and <b class="ui">Remove</b>. The line at the bottom left of the viewport names what is selected.</p>
+    </section>
+
+    <section class="chapter" id="running" aria-labelledby="running-title">
+      <h2 id="running-title">Run a stage</h2>
+      <p>Every stage has one main command, at the right end of its toolbar and on <kbd>⌘↵</kbd> / <kbd>Ctrl+Enter</kbd>. When the result is up to date the button is off, because there is nothing to run again.</p>
+      <div class="table"><table>
+        <thead><tr><th>State</th><th>Meaning</th></tr></thead>
+        <tbody>
+          <tr><th><b class="ui">empty</b></th><td>The stage has nothing to read yet. An earlier stage comes first.</td></tr>
+          <tr><th><b class="ui">not run</b></th><td>Ready for its first run.</td></tr>
+          <tr><th><b class="ui">running</b>, <b class="ui">queued</b></th><td>In progress, or waiting behind another run. One run works at a time.</td></tr>
+          <tr><th><b class="ui">ready</b></th><td>The result is up to date.</td></tr>
+          <tr><th><b class="ui">out of date</b></th><td>Something the stage reads has changed since its run, or part of its result could not be read. The old result stays until you run it again.</td></tr>
+          <tr><th><b class="ui">blocked</b></th><td>Something must be fixed before it can go on. <b class="ui">Issues</b> says what.</td></tr>
+          <tr><th>needs setup</th><td>The AI model is missing. See <a href="#ai-model">The AI model</a>.</td></tr>
+          <tr><th><b class="ui">failed</b></th><td>The last run stopped with an error. The result of the run before it is kept.</td></tr>
+        </tbody>
+      </table></div>
+      <h3 id="progress">Progress and Log</h3>
+      <figure class="shot shot--half">
+        <img src="assets/img/manual/progress.webp" alt="The Progress window of a Reconstruction run: Optimize Gaussians, step 4 of 5, 23 percent, 0:27 elapsed, about 1:34 left" width="894" height="360" loading="lazy" decoding="async">
+      </figure>
+      <p><b class="ui">Progress</b> (<kbd>⌘J</kbd> / <kbd>Ctrl+J</kbd>) shows the step, the time left and the queue. You can keep working while a run goes. <b class="ui">Cancel Run</b> stops it. The <b class="ui">Log</b> (<kbd>⌘⌥J</kbd> / <kbd>Ctrl+Alt+J</kbd>) keeps every message, with the details of errors. At its bottom, <b class="ui">Copy Log</b> and <b class="ui">Open Log Folder</b> help when you report a problem.</p>
+      <p>Closing the project or the app during a run asks first: <b class="ui">Stop and Continue</b> ends the run, <b class="ui">Keep Running</b> goes back.</p>
+      <h3 id="rerun">Run again</h3>
+      <ul>
+        <li><strong>Your edits stay.</strong> Names, moves, relations and removals you made by hand are applied again after a new run. An edit whose target is gone waits in <a href="#orphaned-edits">Orphaned Edits</a>.</li>
+        <li><strong>What a stage reads.</strong> <b class="ui">What Goes In</b>, in the stages from <b class="ui">Relation Graph</b> to <b class="ui">Physics</b>, lists what comes from earlier stages and whether it is ready.</li>
+        <li><strong>Earlier stages first.</strong> If an earlier stage is out of date, the app asks before it runs it. <b class="ui">Update and Continue</b> runs both.</li>
+        <li><strong>Go back.</strong> <b class="ui">Undo Last Run</b>, under <b class="ui">Result</b>, brings back what the stage had before.</li>
+      </ul>
+      <figure class="shot shot--half">
+        <img src="assets/img/manual/upstream.webp" alt="The question Updating Reconstruction will replace earlier results. Continue with Spatial Graph? with Cancel and Update and Continue" width="922" height="278" loading="lazy" decoding="async">
+      </figure>
+    </section>
+
+    <section class="chapter" id="projects" aria-labelledby="projects-title">
+      <h2 id="projects-title">Projects</h2>
+      <p>A project is one <code>.phase</code> file with everything the app made: the scene, the scene graph, your edits and the records. Pictures are kept in it at a reduced size; your original video or photos are not.</p>
+      <ul>
+        <li>The first <b class="ui">Save</b> asks where to put the file and suggests <em>Documents/PhaseTransition</em>. <b class="ui">Save As…</b> makes a copy under another name.</li>
+        <li>A dot beside the project name means there are unsaved changes.</li>
+        <li><b class="ui">Revert to Saved</b> takes your settings back to the last save. This cannot be undone. Results and changes to the scene stay; to drop those too, close the project and choose <b class="ui">Discard Changes</b>.</li>
+        <li>Closing with unsaved changes asks: <b class="ui">Save Project</b>, <b class="ui">Discard Changes</b> or <b class="ui">Keep Editing</b>.</li>
+        <li><b class="ui">File › Open Recent</b> lists the last projects. If a file was moved, it reads <b class="ui">not found</b>; open it from its new place.</li>
+        <li><b class="ui">Undo</b> (<kbd>⌘Z</kbd> / <kbd>Ctrl+Z</kbd>) and <b class="ui">Redo</b> (<kbd>⌘⇧Z</kbd> / <kbd>Ctrl+Shift+Z</kbd>) cover the last 100 edits.</li>
+        <li>If the app closed with unsaved work, it asks <b class="ui">Recover unsaved work?</b> the next time you open the project, a file or a folder. <b class="ui">Discard</b> opens the project as it was saved. If part of the autosaved work cannot be read, the project opens with its saved settings or scene in place of that part, and the app asks whether to <b class="ui">Keep</b> or <b class="ui">Discard</b> what it could not read.</li>
+        <li><b class="ui">Open Project Folder…</b> opens a project of an early version, which was a folder and not a file.</li>
+      </ul>
+      <h3 id="unread-parts">When part of a project cannot be read</h3>
+      <p>A project still opens when a file inside it is missing or cannot be read: a photo, a mask, the point cloud, a record or the result of a step. A notification says which parts it opened without. Saving keeps their files as they are. There are three ways on:</p>
+      <ul>
+        <li><strong>Get the files back.</strong> Open an earlier copy of the project file. In a project folder, put the files back and open the project again. After <b class="ui">Recover</b>, or when the notification says so, save the project and open it again: what was saved before may still hold them.</li>
+        <li><strong>Run the stage again.</strong> The stage that made the part is <b class="ui">out of date</b>. Run it and the part is made again; a photo is read from its original source. Only a record cannot be made again.</li>
+        <li><strong>Go on without them.</strong> <b class="ui">Discard Unread Parts…</b>, in the notification and in <b class="ui">File</b>, takes all of them out of the project after a question. The next save deletes their files, and <b class="ui">Undo</b> does not bring them back. Until then, closing the project without saving leaves it as it was.</li>
+      </ul>
+      <p>If the photos of a project cannot be copied to the temporary folder, the project does not open and stays as it is. Free some disk space, then open it again.</p>
+    </section>
+
+    <section class="chapter" id="sources" aria-labelledby="sources-title">
+      <h2 id="sources-title">Add sources</h2>
+      <p>A source is what the scene is rebuilt from. In <b class="ui">Reconstruction</b> choose <b class="ui">Add Source</b>, or drop files on the window.</p>
+      <div class="table"><table>
+        <thead><tr><th>Source</th><th>Files</th><th>What it gives</th></tr></thead>
+        <tbody>
+          <tr><th><b class="ui">Video</b></th><td>mp4, mov, mkv, avi, m4v, webm</td><td>Sharp, evenly spaced frames are picked from it.</td></tr>
+          <tr><th><b class="ui">Image Folder</b></th><td>A folder of jpg or png photos</td><td>The photos.</td></tr>
+          <tr><th><b class="ui">Pose Model</b></th><td>A folder with <code>cameras</code>, <code>images</code> and <code>points3D</code> files (txt or bin), also inside <code>sparse/0</code></td><td>Photos whose camera poses are already known. The app does not solve them again.</td></tr>
+          <tr><th><b class="ui">nerfstudio Capture</b></th><td><code>transforms.json</code> with its images</td><td>Photos with poses.</td></tr>
+          <tr><th><b class="ui">Point Cloud</b></th><td>e57, ply</td><td>Scanned points, as starting positions for the Gaussians. Photos inside an E57 file are not read.</td></tr>
+          <tr><th><b class="ui">Splat File</b></th><td>ply, spz</td><td>A finished 3D scene. <b class="ui">Reconstruction</b> is ready at once.</td></tr>
+          <tr><th><b class="ui">USD Scene</b></th><td>usd, usda, usdc, usdz</td><td>A scene with physics. It goes to <b class="ui">Structure</b>.</td></tr>
+          <tr><th><b class="ui">Camera Trajectory</b></th><td>ARKit json, TUM txt</td><td>Camera poses for a video or photos next to it.</td></tr>
+        </tbody>
+      </table></div>
+      <p>The <b class="ui">Import</b> panel shows what was found in the file or folder. If there is more than one way to read it, choose one; the row marked <b class="ui">complete</b> has everything it needs. Then press the orange button: it reads Add, or Replace when the project already has a source, with the name.</p>
+      <figure class="shot">
+        <img src="assets/img/manual/import_panel.webp" alt="The Import panel for a folder: Pose Model, marked complete, and Image Folder with 279 images, and the buttons Cancel and Replace images" width="1632" height="400" loading="lazy" decoding="async">
+      </figure>
+      <ul>
+        <li>A project reconstructs from one video or photo source. Adding another one replaces it, and <b class="ui">Undo</b> brings the first one back.</li>
+        <li>Files are read once, when you add them. Frames and photos are kept with their long side at most 800 px. The originals are not changed and not copied.</li>
+        <li>360° photos and videos work too. When all pictures are twice as wide as high and at least 1024 px wide, the app takes them as 360° pictures and divides each into eight ordinary views.</li>
+        <li>LAS and LAZ scans are not supported. Export the scan as PLY or E57.</li>
+        <li>The <b class="ui">More</b> button at the end of a source's row has <b class="ui">Extract Frames</b> for a video, <b class="ui">Replace Source…</b> and <b class="ui">Remove Source</b>.</li>
+      </ul>
+      <h3 id="capture-tips">Recording a good video</h3>
+      <ul>
+        <li>Walk slowly and keep the picture sharp. Blurred frames are the most common reason for a poor result.</li>
+        <li>Go around the things that matter, at two or three heights. What was never in the picture cannot be rebuilt.</li>
+        <li>Let neighbouring views overlap a lot. Turn while you walk, not on the spot.</li>
+        <li>Keep the light and the objects as they are. People walking through leave traces.</li>
+        <li>Mirrors, glass and bare white walls are hard. Keep something with texture in view.</li>
+        <li>Use the normal lens. Strong wide-angle and fisheye pictures are harder to solve.</li>
+      </ul>
+    </section>
+
+    <section class="chapter" id="reconstruct" aria-labelledby="reconstruct-title">
+      <h2 id="reconstruct-title">Reconstruct</h2>
+      <p><b class="ui">Reconstruct</b> finds where each picture was taken, estimates depth, and then learns the scene as several hundred thousand Gaussians. The viewport shows it getting sharper from one photo position after another.</p>
+      <figure class="shot">
+        <img src="assets/img/manual/reconstruct_running.webp" alt="The Reconstruction stage while it runs: 249,346 of 1,000,000 Gaussians, 255 of 255 views trained, the source and its frames, and the progress in the footer" width="1632" height="658" loading="lazy" decoding="async">
+      </figure>
+      <h3 id="reconstruct-result">Read the result</h3>
+      <figure class="shot shot--panel">
+        <img src="assets/img/manual/reconstruct_result.webp" alt="The Result of a Reconstruction: 279 of 279 registered views, 514,456 Gaussians, mean PSNR 31.15 dB over 35 views, and the time of each step" width="522" height="742" loading="lazy" decoding="async">
+      </figure>
+      <div class="table"><table>
+        <thead><tr><th>Line</th><th>Meaning</th></tr></thead>
+        <tbody>
+          <tr><th><b class="ui">Registered Views</b></th><td>How many pictures got a camera pose. A low share means the pictures overlap too little or are blurred.</td></tr>
+          <tr><th><b class="ui">Gaussians</b></th><td>How many Gaussians the scene has.</td></tr>
+          <tr><th><b class="ui">Mean PSNR</b></th><td>How close the scene comes to pictures it was not trained on. Every eighth picture is held back for this. Higher is closer.</td></tr>
+          <tr><th><b class="ui">Floaters Removed</b></th><td>Stray Gaussians that <b class="ui">Clean Floaters</b> took out.</td></tr>
+        </tbody>
+      </table></div>
+      <h3 id="frames">Look at the frames</h3>
+      <figure class="shot">
+        <img src="assets/img/manual/compare_frames.webp" alt="Compare Frames: a table of frames with Registration, PSNR and SSIM" width="1632" height="340" loading="lazy" decoding="async">
+      </figure>
+      <ul>
+        <li>Click a frame under <b class="ui">Frames</b> to look at the scene from where it was taken. The left and right arrow keys go through the frames, and <kbd>Esc</kbd> ends it. <b class="ui">Properties</b> shows the frame's position and quality, and <b class="ui">Look Through Frame</b> goes back to its view.</li>
+        <li><b class="ui">Compare Frames</b> lists every frame with its quality. Click a column to sort by it.</li>
+        <li><b class="ui">Unregistered Only</b> shows the pictures that got no pose.</li>
+      </ul>
+      <h3 id="crop">Keep only what you need</h3>
+      <figure class="shot shot--panel">
+        <img src="assets/img/manual/crop_region.webp" alt="The Crop Region Properties: Shape Box or Sphere, Center and Size" width="522" height="504" loading="lazy" decoding="async">
+      </figure>
+      <ol>
+        <li>Choose <b class="ui">Crop › Keep Inside</b> to keep what is inside a region, or <b class="ui">Crop › Remove Inside</b> to cut a region out.</li>
+        <li>Set the <b class="ui">Shape</b>, <b class="ui">Center</b> and <b class="ui">Size</b> in <b class="ui">Properties</b>, or the <b class="ui">Radius</b> of a sphere. <b class="ui">Crop › Fit to Scene</b> starts from the size of the scene.</li>
+        <li>Run <b class="ui">Reconstruct</b> again.</li>
+      </ol>
+      <p><b class="ui">Clean Floaters</b> removes stray Gaussians in the air on the next run. It is off in a new project. <b class="ui">Crop › Clear Crop</b> takes the region away.</p>
+      <div class="note"><p>If the GPU runs out of memory, the run ends early and keeps what it has so far. Crop the scene or close other apps, then run it again.</p></div>
+    </section>
+
+    <section class="chapter" id="set-scale" aria-labelledby="set-scale-title">
+      <h2 id="set-scale-title">Set the scale</h2>
+      <p>Pictures show the shape of a place but not its size. Until you give one real length, weights and speeds in the simulation are not real, so <b class="ui">Play</b> and <b class="ui">Run Episodes</b> ask for it first.</p>
+      <figure class="shot shot--half">
+        <img src="assets/img/manual/set_scale.webp" alt="Set Scale in the viewport: a line along the edge of the table mat, 3.27 scene units, with 0.48 m typed as its real length and the button Set" width="1020" height="578" loading="lazy" decoding="async">
+      </figure>
+      <ol>
+        <li>Open the <b class="ui">Command Palette</b> and choose <b class="ui">Set Scale…</b> there. The same button is in the <b class="ui">Scene Scale</b> Properties, which the <b class="ui">Scale</b> row in <b class="ui">Structure</b> and <b class="ui">Physics</b> opens.</li>
+        <li>Click one end of something whose length you know, then the other end. A table edge or a door is good: longer is more exact.</li>
+        <li>Type its real length, such as <kbd>1.2</kbd> for metres or <kbd>120 cm</kbd>, and choose <b class="ui">Set</b>.</li>
+      </ol>
+      <p>The whole scene takes its real size at once, with its colliders and joints. No stage has to run again. Robots and props keep their size, and so does a mass you typed. <b class="ui">Pick Again</b> starts the line over, and <b class="ui">Clear</b> gives the scene its first size back.</p>
+      <p>A recording with a metric camera path, such as one from an iPhone with LiDAR, already has its scale.</p>
+    </section>
+
+    <section class="chapter" id="find-objects" aria-labelledby="find-objects-title">
+      <h2 id="find-objects-title">Find objects</h2>
+      <p><b class="ui">Spatial Graph</b> separates the scene into Objects, and into Parts such as a drawer or a door.</p>
+      <figure class="shot">
+        <img src="assets/img/manual/spatial_graph.webp" alt="The Spatial Graph stage: Objects table, toy bulldozer, placemat, oven mitt, chair and plant, Parts blade and track, and the frames with their masks" width="1632" height="600" loading="lazy" decoding="async">
+      </figure>
+      <ol>
+        <li>Under <b class="ui">Objects</b> type what is in the scene, one short phrase at a time: <em>table</em>, <em>oven mitt</em>. Press <kbd>Enter</kbd> or a comma after each.</li>
+        <li>Under <b class="ui">Parts</b> type pieces that move or matter on their own: <em>drawer</em>, <em>door</em>, <em>handle</em>. You need Parts for joints.</li>
+        <li>Choose <b class="ui">Find Instances</b>.</li>
+      </ol>
+      <p>Use plain English nouns for things you can see. <b class="ui">Find All Instances</b> needs no phrases and takes every object the model can separate. Use it when you do not know what is in the scene, and check the names afterwards.</p>
+      <h3 id="prompt-points">Point at what was missed</h3>
+      <figure class="shot shot--half">
+        <img src="assets/img/manual/prompt_points.webp" alt="Add Prompt Point in the viewport: two Include points on the scene and a bar that reads Object 2, Click add, Option-click exclude, Esc end" width="1042" height="540" loading="lazy" decoding="async">
+      </figure>
+      <ol>
+        <li>Turn on <b class="ui">Add Prompt Point</b> and click the Object in the viewport. Add more clicks if it is large.</li>
+        <li>Hold <kbd>⌥</kbd> / <kbd>Alt</kbd> and click what does not belong to it.</li>
+        <li>Press <kbd>Esc</kbd>, type its <b class="ui">Class</b> in the list of <b class="ui">Prompt Points</b>, and run <b class="ui">Find Instances</b> again.</li>
+      </ol>
+      <h3 id="masks">Check the result</h3>
+      <ul>
+        <li><b class="ui">Show Masks</b> colours what was found in each frame. Find Instances always looks at your pictures. Only a scene that has none is searched through <b class="ui">Rendered Views</b>, views the app draws of the splats; the menu beside it shows them.</li>
+        <li><b class="ui">Class Filter</b> shows one class at a time, and <b class="ui">Show Parts</b> switches from Objects to Parts.</li>
+        <li><b class="ui">Find Rooms</b> groups the Objects by room. With it on, a scene of several rooms gets a <b class="ui">Room</b> for each.</li>
+        <li><b class="ui">Low Confidence</b> in the <b class="ui">Result</b> counts finds that were too unsure to use.</li>
+      </ul>
+    </section>
+
+    <section class="chapter" id="scene-graph" aria-labelledby="scene-graph-title">
+      <h2 id="scene-graph-title">Edit the Scene Graph</h2>
+      <p>The <b class="ui">Scene</b> panel holds what was found, as a tree. Correct it by hand where the model is wrong; your edits stay when you run a stage again.</p>
+      <div class="table"><table>
+        <thead><tr><th>Level</th><th>What it is</th><th>Goes under</th></tr></thead>
+        <tbody>
+          <tr><th><b class="ui">Room</b></th><td>A room, with its floor</td><td>Scene</td></tr>
+          <tr><th><b class="ui">Zone</b></th><td>A group you make, such as a dining corner</td><td>Room or Zone</td></tr>
+          <tr><th><b class="ui">Place</b></th><td>A named spot</td><td>Room</td></tr>
+          <tr><th><b class="ui">Object</b></th><td>One thing</td><td>Scene, Room or Zone</td></tr>
+          <tr><th><b class="ui">Part</b></th><td>A piece of an Object. <em>Rest</em> is what no named Part took.</td><td>Object or Part</td></tr>
+        </tbody>
+      </table></div>
+      <figure class="shot shot--half">
+        <img src="assets/img/manual/row_menu.webp" alt="The menu of an Object in the Scene panel: Rename, Move To, Merge, Split, Add Part, Add Relation, Group into Zone, Hide, Frame Selection, Export Mesh and Remove" width="1090" height="1100" loading="lazy" decoding="async">
+      </figure>
+      <p>Right-click a row, or use its <b class="ui">More</b> button, for these commands:</p>
+      <div class="table"><table>
+        <thead><tr><th>To do this</th><th>Do this</th></tr></thead>
+        <tbody>
+          <tr><th>Change a name</th><td><b class="ui">Rename</b> (<kbd>F2</kbd>), or type it in <b class="ui">Properties</b>.</td></tr>
+          <tr><th>Change what it is</th><td>Type the <b class="ui">Class</b> in <b class="ui">Properties</b>.</td></tr>
+          <tr><th>Move it</th><td>Drag the row onto its new parent, or <b class="ui">Move To…</b> (<kbd>⌘⇧M</kbd> / <kbd>Ctrl+Shift+M</kbd>). A place it cannot go is refused with the reason. <b class="ui">Move to Room…</b> lets you click the Room in the viewport.</td></tr>
+          <tr><th>Join two finds of one thing</th><td>Select both rows, then <b class="ui">Merge</b>. The one you selected first stays.</td></tr>
+          <tr><th>Take one find apart</th><td><b class="ui">Split…</b> lists the groups that were labelled differently. Check the ones to separate.</td></tr>
+          <tr><th>Add something</th><td><b class="ui">Add</b> at the top of the panel, for a Room, Zone, Place or Object. <b class="ui">Add Part…</b> is in the row's menu.</td></tr>
+          <tr><th>Group Objects</th><td>Select them, then <b class="ui">Group into Zone</b>.</td></tr>
+          <tr><th>Hide or show</th><td><b class="ui">Hide</b> and <b class="ui">Show</b> (<kbd>H</kbd>). This only changes the picture.</td></tr>
+          <tr><th>Take it out</th><td><b class="ui">Remove</b> (<kbd>⌫</kbd> / <kbd>Del</kbd>). What a run found is remembered as rejected, so it does not come back. A Zone must be empty first, and a Place cannot be removed yet.</td></tr>
+          <tr><th>Bring it back</th><td>Turn on <b class="ui">Show Rejected</b> in the panel's <b class="ui">More</b> menu, then <b class="ui">Restore</b>.</td></tr>
+        </tbody>
+      </table></div>
+      <figure class="shot shot--half">
+        <img src="assets/img/manual/move_to.webp" alt="The Move To list: Find a parent by name, the scene kitchen, and Room_1 marked Already here" width="740" height="454" loading="lazy" decoding="async">
+      </figure>
+      <h3 id="marks">Marks and origin</h3>
+      <p>A small mark at the end of a row says that a person changed it.</p>
+      <div class="table"><table>
+        <thead><tr><th>Mark</th><th>Meaning</th></tr></thead>
+        <tbody>
+          <tr><th>Pencil</th><td>You <b class="ui">edited</b> something a run had found.</td></tr>
+          <tr><th>Person</th><td>Something <b class="ui">made by you</b>, such as a Zone or a relation.</td></tr>
+          <tr><th>Dotted ring</th><td><b class="ui">rejected</b>: removed by you. It shows only with <b class="ui">Show Rejected</b>.</td></tr>
+          <tr><th>Closed eye</th><td>Hidden in the viewport.</td></tr>
+          <tr><th>Number</th><td>How many relations it has.</td></tr>
+        </tbody>
+      </table></div>
+      <p><b class="ui">Provenance</b> in <b class="ui">Properties</b> tells where a thing comes from: <b class="ui">Made By</b>, the number of <b class="ui">Gaussians</b> and the <b class="ui">Confidence</b> of the model. Confidence is a hint, not a probability that it is right.</p>
+      <h3 id="orphaned-edits">Orphaned Edits</h3>
+      <p>When a new run no longer finds the thing you had edited, the edit is not thrown away. It waits under <b class="ui">Orphaned Edits</b> at the right. <b class="ui">Re-attach</b> gives it to another Object, and <b class="ui">Discard</b> drops it.</p>
+    </section>
+
+    <section class="chapter" id="relations" aria-labelledby="relations-title">
+      <h2 id="relations-title">Relations</h2>
+      <p><b class="ui">Infer Relations</b> asks a language model on your computer how the Objects and Parts belong together. It needs <a href="#ai-model">the AI model</a>.</p>
+      <div class="table"><table>
+        <thead><tr><th>Relation</th><th>Connects</th><th>Example</th></tr></thead>
+        <tbody>
+          <tr><th><b class="ui">supports</b></th><td>Two Objects, or two Parts of one Object</td><td>The table supports the vase.</td></tr>
+          <tr><th><b class="ui">inside</b></th><td>An Object with an Object or a Part</td><td>The cup is inside the drawer.</td></tr>
+          <tr><th><b class="ui">attached to</b></th><td>Two Objects, or two Parts of one Object</td><td>The handle is attached to the door.</td></tr>
+          <tr><th><b class="ui">hinge of</b></th><td>Two Parts of one Object</td><td>The door turns on the cabinet.</td></tr>
+          <tr><th><b class="ui">slider of</b></th><td>Two Parts of one Object</td><td>The drawer slides in the desk.</td></tr>
+          <tr><th><b class="ui">controls</b></th><td>A Part with a Part or an Object</td><td>The switch controls the lamp.</td></tr>
+          <tr><th><b class="ui">adjacent to</b></th><td>Two Objects or two Rooms, without direction</td><td>The chair stands next to the desk.</td></tr>
+          <tr><th><b class="ui">connects to</b></th><td>Two Rooms or two Places. You add it by hand.</td><td>The kitchen connects to the hall.</td></tr>
+        </tbody>
+      </table></div>
+      <p><b class="ui">hinge of</b> and <b class="ui">slider of</b> matter most: <b class="ui">Structure</b> makes joints from them.</p>
+      <figure class="shot">
+        <img src="assets/img/manual/relations_table.webp" alt="The Relations list with Source, Kind, Target, State and Confidence, and the filters Selected Only, Include Children and Show Rejected" width="1632" height="488" loading="lazy" decoding="async">
+      </figure>
+      <h3 id="add-relation">Add a relation</h3>
+      <ol>
+        <li>Select the first Object, then hold <kbd>⌥</kbd> / <kbd>Alt</kbd> and click the second one in the viewport. With two selected in the tree, press <kbd>R</kbd>. Or choose <b class="ui">Add Relation…</b> and pick the second one; <b class="ui">Find by Name</b> helps when it is hard to click.</li>
+        <li>Choose the kind. Kinds that do not fit the two are off and say why.</li>
+      </ol>
+      <figure class="shot shot--half">
+        <img src="assets/img/manual/relation_kinds.webp" alt="The list of relation kinds for two Parts: supports, attached to, hinge of, slider of and controls can be chosen; inside, adjacent to and connects to say what they connect" width="864" height="582" loading="lazy" decoding="async">
+      </figure>
+      <h3 id="change-relation">Change or remove one</h3>
+      <p>Click a relation in the viewport or in the list. <b class="ui">Change Kind</b>, <b class="ui">Flip</b> and <b class="ui">Remove Relation</b> are beside it. The order matters: “the table supports the vase” is not the same as “the vase supports the table”, and <b class="ui">Flip</b> turns it around. Relations you add or remove stay as you left them when you run <b class="ui">Infer Relations</b> again.</p>
+      <p>The filters over the list shorten it: <b class="ui">Selected Only</b>, <b class="ui">Include Children</b> for the Parts of the selection, and <b class="ui">Show Rejected</b> for relations you removed, which <b class="ui">Restore Relation</b> brings back.</p>
+      <figure class="shot shot--half">
+        <img src="assets/img/manual/relation_selected.webp" alt="A selected relation, attached to, in the viewport with the buttons to change its kind, flip it and remove it" width="1100" height="518" loading="lazy" decoding="async">
+      </figure>
+    </section>
+
+    <section class="chapter" id="structure" aria-labelledby="structure-title">
+      <h2 id="structure-title">Structure</h2>
+      <p><b class="ui">Structure</b> gives every Object and Part a collider, the simple shape physics works with, and turns hinge and slider relations into joints.</p>
+      <ol>
+        <li>Choose <b class="ui">Estimate Joints</b>. It runs three steps: colliders, then materials and masses, then joints.</li>
+        <li>Check the joints under <b class="ui">Bodies and Joints</b>. Drag the slider in the <b class="ui">Move</b> column to see the Part move. It goes back when you let go.</li>
+        <li>Correct what is wrong, as below.</li>
+      </ol>
+      <figure class="shot">
+        <img src="assets/img/manual/structure.webp" alt="The Structure stage: Bodies and Joints as a tree with Type, Axis, Limits and the Move slider of a revolute joint" width="1632" height="566" loading="lazy" decoding="async">
+      </figure>
+      <p><b class="ui">Generate Colliders</b> runs the first step alone. That is enough when nothing in the scene has a hinge or a drawer. Without the AI model, the materials are skipped and the rest runs.</p>
+      <div class="table"><table>
+        <thead><tr><th>To do this</th><th>Do this</th></tr></thead>
+        <tbody>
+          <tr><th>Add a joint</th><td>Select one or two Parts of the same Object, then <b class="ui">Add Joint</b>: <b class="ui">Fixed</b>, <b class="ui">Revolute</b> for a hinge or <b class="ui">Prismatic</b> for a slider.</td></tr>
+          <tr><th>Make a joint from a relation</th><td><b class="ui">Create Joint</b> under <b class="ui">Relations without joints</b>.</td></tr>
+          <tr><th>Change a joint</th><td>Select it. <b class="ui">Type</b>, <b class="ui">Axis</b>, <b class="ui">Pivot</b> and <b class="ui">Limits</b> are in <b class="ui">Properties</b>.</td></tr>
+          <tr><th>Swap the two bodies</th><td><b class="ui">Flip Joint</b> at the end of its row.</td></tr>
+          <tr><th>Take a joint out</th><td><b class="ui">Remove Joint</b> at the end of its row. It moves to <b class="ui">Rejected Joints</b>, where <b class="ui">Restore</b> brings it back.</td></tr>
+        </tbody>
+      </table></div>
+      <h3 id="environment">Floor and walls</h3>
+      <p>Things need something to stand on. <b class="ui">Environment</b> under <b class="ui">What Goes In</b> is <b class="ui">Surface from Points</b> at first: the floor, the walls and everything that is not an Object become one fixed surface. Choose <b class="ui">None</b> to simulate the Objects without it.</p>
+      <h3 id="structure-result">Read the result</h3>
+      <div class="table"><table>
+        <thead><tr><th>Line</th><th>Meaning</th></tr></thead>
+        <tbody>
+          <tr><th><b class="ui">Validated</b></th><td>Bodies whose collider fits and passed the check.</td></tr>
+          <tr><th><b class="ui">Proxies</b></th><td>Bodies that got a simpler shape because their own did not pass. They work, but touch less exactly. The viewport draws them with a dashed outline.</td></tr>
+          <tr><th><b class="ui">No Collider</b></th><td>Bodies with no shape. They block <b class="ui">Play</b> until you fix or remove them.</td></tr>
+          <tr><th><b class="ui">With a Photo</b>, <b class="ui">Text Only</b></th><td>Whether the material was judged from a picture of the Object or from its name alone.</td></tr>
+        </tbody>
+      </table></div>
+      <div class="note"><p>“Joints need Parts” means that no Parts were found. Add part phrases in <b class="ui">Spatial Graph</b> and run <b class="ui">Find Instances</b> again.</p></div>
+    </section>
+
+    <section class="chapter" id="physics" aria-labelledby="physics-title">
+      <h2 id="physics-title">Physics</h2>
+      <p><b class="ui">Build Physics Scene</b> puts the bodies, the joints and the scale together and checks them. You can change any value first.</p>
+      <figure class="shot">
+        <img src="assets/img/manual/physics.webp" alt="The Physics stage: the list of Bodies with Motion, Collider, Mass and Issues" width="1632" height="570" loading="lazy" decoding="async">
+      </figure>
+      <figure class="shot shot--panel">
+        <img src="assets/img/manual/body_properties.webp" alt="The Properties of oven_mitt_1: Collider Convex, Motion Dynamic, Material Fabric" width="522" height="602" loading="lazy" decoding="async">
+      </figure>
+      <div class="table"><table>
+        <thead><tr><th>Value</th><th>Meaning</th></tr></thead>
+        <tbody>
+          <tr><th><b class="ui">Motion</b></th><td><b class="ui">Dynamic</b> moves and falls. <b class="ui">Static</b> never moves, for walls and heavy furniture. <b class="ui">Kinematic</b> moves only as it is told.</td></tr>
+          <tr><th><b class="ui">Material</b></th><td>Sets <b class="ui">Density</b>, <b class="ui">Fill Ratio</b>, friction and <b class="ui">Restitution</b> together: wood, metal, plastic, glass, ceramic, fabric, paper or stone.</td></tr>
+          <tr><th><b class="ui">Mass</b></th><td>In kilograms. Type it if you know it; otherwise it follows from the volume, <b class="ui">Density</b> and <b class="ui">Fill Ratio</b>.</td></tr>
+          <tr><th><b class="ui">Fill Ratio</b></th><td>How much of the shape is solid, from just above 0 to 1. A hollow cabinet has a small one.</td></tr>
+          <tr><th><b class="ui">Static Friction</b>, <b class="ui">Dynamic Friction</b></th><td>The grip before and during sliding.</td></tr>
+          <tr><th><b class="ui">Restitution</b></th><td>Bounce, from 0 for none to 1 for full.</td></tr>
+        </tbody>
+      </table></div>
+      <p>To change gravity, select the scene at the top of the <b class="ui">Scene</b> panel. It is −9.81 m/s² downwards unless you change it. A USD scene brings its own gravity; turn off <b class="ui">Use Scene File Gravity</b> to set yours.</p>
+      <h3 id="blockers">Blockers and warnings</h3>
+      <p>A blocker, such as a body without a collider, keeps <b class="ui">Play</b> and <b class="ui">Run Episodes</b> from starting. A warning does not. Both are listed under <b class="ui">Issues</b>, and <b class="ui">Go To</b> opens the value to fix. <b class="ui">Blockers Only</b> shortens the list of bodies to the ones that need you, and <b class="ui">Dynamic Only</b> to the ones that can move.</p>
+    </section>
+
+    <section class="chapter" id="play" aria-labelledby="play-title">
+      <h2 id="play-title">Play the simulation</h2>
+      <p>The buttons are at the top of the window, in every stage of <b class="ui">Simulation</b>.</p>
+      <div class="table"><table>
+        <thead><tr><th>Button</th><th>What it does</th></tr></thead>
+        <tbody>
+          <tr><th><b class="ui">Play</b></th><td>Starts, or goes on after a pause. It builds the simulation first if something changed.</td></tr>
+          <tr><th><b class="ui">Pause</b></th><td>Holds everything where it is.</td></tr>
+          <tr><th><b class="ui">Step</b></th><td>Goes on by one step, a sixtieth of a second.</td></tr>
+          <tr><th><b class="ui">Reset</b></th><td>Puts every body and joint back to its start. You can edit the scene again.</td></tr>
+        </tbody>
+      </table></div>
+      <ul>
+        <li>Bodies start at rest. A body stays still until something touches it, so a scene that looks frozen after <b class="ui">Play</b> is normal. Push something.</li>
+        <li>Only a dynamic body can be pushed or moved. If one does not react, look at its <b class="ui">Motion</b> and at the joints that hold it.</li>
+        <li>In an Object that has Parts, each Part is a body and the Object itself is not. Double-click the Part, or click its row in <b class="ui">Scene</b>, and push or move that.</li>
+        <li>From the first <b class="ui">Play</b> or <b class="ui">Step</b> until <b class="ui">Reset</b> the scene cannot be edited and no stage can run.</li>
+        <li>A blue frame around the viewport shows that the simulation is live. The time beside the buttons is simulated time.</li>
+        <li>Switching to <b class="ui">Reconstruction</b> pauses it. It goes on from there when you come back and press <b class="ui">Play</b>.</li>
+      </ul>
+      <h3 id="push-and-move">Push and move things</h3>
+      <figure class="shot shot--half">
+        <img src="assets/img/manual/push.webp" alt="A push in progress: blue arrowheads point from the selected oven mitt towards the pointer, and a tag beside the pointer reads the speed" width="1134" height="664" loading="lazy" decoding="async">
+      </figure>
+      <ul>
+        <li>To push a body, click it to select it, then drag from it with the left button. A longer drag pushes faster, up to a limit, and the tag beside the pointer shows the speed. Let go to push; <kbd>Esc</kbd> cancels.</li>
+        <li>To move a body to a place, select it and choose <b class="ui">Move To Point…</b>, then click where it should go. A copy appears there. Adjust it and press <kbd>Enter</kbd>, and the body moves; <kbd>Esc</kbd> cancels.</li>
+        <li>Or ask the <a href="#assistant">Assistant</a>: “Push the chair to the left.”</li>
+        <li>To open a door or a drawer, drag its slider in the <b class="ui">Move</b> column of <b class="ui">Structure</b> while the simulation runs.</li>
+      </ul>
+      <p>A push or a move starts <b class="ui">Play</b> if the simulation is not running. The body slides along the floor in the direction you drag. To turn the camera with the pointer on the selected body, hold <kbd>⌥</kbd> / <kbd>Alt</kbd> and drag.</p>
+    </section>
+
+    <section class="chapter" id="robots-sensors" aria-labelledby="robots-sensors-title">
+      <h2 id="robots-sensors-title">Robots and sensors</h2>
+      <p>This stage is optional. What you add here is built into the simulation on the next <b class="ui">Play</b> or <b class="ui">Run Episodes</b>.</p>
+      <figure class="shot">
+        <img src="assets/img/manual/robots_sensors.webp" alt="The Robots and Sensors stage: a mesh and a robot under Robots and Props, and Camera 1 under Sensors with its size and rate" width="1632" height="468" loading="lazy" decoding="async">
+      </figure>
+      <h3 id="robots">Robots and props</h3>
+      <div class="table"><table>
+        <thead><tr><th>Command</th><th>Files</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><th><b class="ui">Import Robot</b></th><td>urdf</td><td>Keep the robot's <em>meshes</em> folder next to the file, or it is imported without them.</td></tr>
+          <tr><th><b class="ui">Import Prop</b></th><td>usd, usda, usdc</td><td>An object that already has its physics.</td></tr>
+          <tr><th><b class="ui">Import Mesh</b></th><td>obj, gltf, glb, fbx, ply, usd</td><td>A 3D model. Choose its <b class="ui">Up Axis</b>, <b class="ui">Scale</b>, <b class="ui">Collider</b> and <b class="ui">Motion</b> in <b class="ui">Properties</b>.</td></tr>
+        </tbody>
+      </table></div>
+      <p>Click a row to set its <b class="ui">Base Position</b> and <b class="ui">Base Yaw</b>. <b class="ui">Fix Base</b> holds a robot to the ground and is on at first. <b class="ui">Joint Controller</b>, in a robot's <b class="ui">Properties</b>, sets how stiffly the joints of all robots hold their targets. To take a robot or prop out, use <b class="ui">Remove</b> in its row.</p>
+      <h3 id="sensors">Sensors</h3>
+      <figure class="shot shot--panel">
+        <img src="assets/img/manual/sensor_properties.webp" alt="The Properties of Camera 1: Link World (fixed), Position, Rotation, Rate 30 Hz, Field of View and Size" width="522" height="634" loading="lazy" decoding="async">
+      </figure>
+      <ol>
+        <li>Turn the view to where the sensor should be.</li>
+        <li>Choose <b class="ui">Add Sensor</b>, then <b class="ui">Camera</b>, <b class="ui">Depth</b> or <b class="ui">Lidar</b>. It is placed at the current view.</li>
+        <li>To fix it to a robot, choose the <b class="ui">Link</b> in <b class="ui">Properties</b>. <b class="ui">World (fixed)</b> keeps it in place.</li>
+      </ol>
+      <div class="table"><table>
+        <thead><tr><th>Value</th><th>Meaning</th></tr></thead>
+        <tbody>
+          <tr><th><b class="ui">Position</b>, <b class="ui">Rotation (°)</b></th><td>Where it is and where it looks, measured from its <b class="ui">Link</b>.</td></tr>
+          <tr><th><b class="ui">Rate</b></th><td>Pictures or scans per second.</td></tr>
+          <tr><th><b class="ui">Field of View</b>, <b class="ui">Size (px)</b></th><td>The angle and the picture size. For a camera and a depth sensor.</td></tr>
+          <tr><th><b class="ui">Range</b></th><td>How far it sees. For a depth sensor and a lidar.</td></tr>
+        </tbody>
+      </table></div>
+      <p>The picture of the selected sensor shows in the corner of the viewport. <b class="ui">Look Through Sensor</b> puts your view where the sensor is, and <b class="ui">Set Sensor From View</b> moves the sensor to your view. <b class="ui">Remove Sensor</b> takes it out.</p>
+    </section>
+
+    <section class="chapter" id="scenarios" aria-labelledby="scenarios-title">
+      <h2 id="scenarios-title">Scenarios and records</h2>
+      <p>A scenario runs the same start many times, with small changes, and says how often a goal was reached. Each run is kept as a record. Episodes work on a copy, so your scene stays at rest.</p>
+      <figure class="shot shot--panel">
+        <img src="assets/img/manual/scenario_properties.webp" alt="The Scenario Properties: Episodes 4, Duration 2.0 s, Success Body at Rest, Goal table_1 at rest, Seed 0, Recording every step, Randomize Start Off" width="522" height="634" loading="lazy" decoding="async">
+      </figure>
+      <ol>
+        <li>Click the scenario's name in the toolbar to open its <b class="ui">Properties</b>.</li>
+        <li>Set how many <b class="ui">Episodes</b> to run and the <b class="ui">Duration</b> of each.</li>
+        <li>Choose what counts as <b class="ui">Success</b>: <b class="ui">Body in Box</b>, when a body ends up inside a box, or <b class="ui">Body at Rest</b>. Then open <b class="ui">Goal</b> and pick the body.</li>
+        <li>Choose <b class="ui">Randomize Start</b>: <b class="ui">Small</b> moves the bodies up to 5 cm and 15°, <b class="ui">Large</b> up to 20 cm and 45°. The same <b class="ui">Seed</b> gives the same starts again.</li>
+        <li>Choose <b class="ui">Run Episodes</b>.</li>
+      </ol>
+      <h3 id="scenario-values">More values</h3>
+      <div class="table"><table>
+        <thead><tr><th>Value</th><th>Meaning</th></tr></thead>
+        <tbody>
+          <tr><th><b class="ui">Success Body</b></th><td>The body the goal watches. <b class="ui">Pick Body</b> lets you click it.</td></tr>
+          <tr><th><b class="ui">Box Min</b>, <b class="ui">Box Max</b></th><td>Two opposite corners of the <b class="ui">Success Box</b>, in metres.</td></tr>
+          <tr><th><b class="ui">Rest Speed</b></th><td>How slow a body must be to count as at rest. <b class="ui">Rest Angular Speed</b> is the same for turning.</td></tr>
+          <tr><th><b class="ui">Success Hold</b></th><td>How long the goal must stay reached.</td></tr>
+          <tr><th><b class="ui">End on Success</b></th><td>Ends the episode as soon as the goal is reached.</td></tr>
+          <tr><th><b class="ui">Position Jitter</b>, <b class="ui">Yaw Jitter</b></th><td>The exact amounts behind <b class="ui">Randomize Start</b>. Other amounts than its own read <b class="ui">Custom</b>.</td></tr>
+          <tr><th><b class="ui">Mass Scale Min</b>, <b class="ui">Mass Scale Max</b></th><td>Makes bodies lighter or heavier by a random factor between the two.</td></tr>
+          <tr><th><b class="ui">Friction</b></th><td><b class="ui">From Material</b> keeps each body's own. <b class="ui">Range</b> draws one for every episode.</td></tr>
+          <tr><th><b class="ui">Recording</b></th><td>How often a record takes a sample: every step, or every few steps for smaller files.</td></tr>
+        </tbody>
+      </table></div>
+      <h3 id="episodes">Episodes and records</h3>
+      <figure class="shot">
+        <img src="assets/img/manual/episodes.webp" alt="The Scenarios and Records stage: four Episodes with Seed, Steps, Seconds and Success, and Record 1 under Records" width="1632" height="600" loading="lazy" decoding="async">
+      </figure>
+      <ul>
+        <li><strong>Watch one.</strong> Press the play button in an episode's row. The bar at the bottom of the viewport moves through time and between episodes; <b class="ui">Close Record</b> ends it.</li>
+        <li><strong>Take the data out.</strong> <b class="ui">Export Record…</b> in the record's <b class="ui">More</b> menu writes every step as JSON Lines.</li>
+        <li><strong>Tidy up.</strong> <b class="ui">Delete Records</b> cannot be undone.</li>
+      </ul>
+      <h3 id="snapshots">Snapshots</h3>
+      <p>Pause a simulation and choose <b class="ui">Keep Snapshot</b> to keep that moment. The restore button in the list of <b class="ui">Snapshots</b> brings it back, paused. Snapshots are kept with the project.</p>
+    </section>
+
+    <section class="chapter" id="assistant" aria-labelledby="assistant-title">
+      <h2 id="assistant-title">Assistant</h2>
+      <p><b class="ui">Ask the scene</b> (<kbd>⌘I</kbd> / <kbd>Ctrl+I</kbd>) opens a field at the bottom of the viewport. Type a command or a question in English and press <kbd>Enter</kbd>. It works in every stage, runs on your computer, and needs <a href="#ai-model">the AI model</a>.</p>
+      <figure class="shot shot--half">
+        <img src="assets/img/manual/assistant.webp" alt="The Assistant: What colour is the oven mitt? It looked at the picture of oven_mitt_1 and answered that the mitt is red and made of leather" width="1060" height="400" loading="lazy" decoding="async">
+      </figure>
+      <div class="table"><table>
+        <thead><tr><th>It can</th><th>For example</th></tr></thead>
+        <tbody>
+          <tr><th>Look</th><td>“Show me the vase.” “Show the whole scene.” “Hide chair_1.” “Show it from above.”</td></tr>
+          <tr><th>Answer</th><td>“What is in the scene?” “Which chair is nearest to the desk?” “What colour is the oven mitt?”</td></tr>
+          <tr><th>Simulate</th><td>“Push the chair to the left.” “Put the cup on the desk.” “Wait 2 seconds.” “Reset.”</td></tr>
+          <tr><th>Record</th><td>“Save a screenshot.” “Add a camera sensor here.” “Point Camera 1 at the vase.”</td></tr>
+          <tr><th>Edit</th><td>“Rename chair_1 to desk chair.” “Set the mass of the vase to 2 kg.” “Undo that.”</td></tr>
+        </tbody>
+      </table></div>
+      <ul>
+        <li>If more than one Object fits, it asks which one you mean. Answer with the name.</li>
+        <li>Every step is listed under your request. <kbd>⌘.</kbd> / <kbd>Ctrl+.</kbd> stops it; <kbd>Esc</kbd> only hides the field.</li>
+        <li>An edit it makes is undone like your own, with <b class="ui">Undo</b>. A push or a move is undone with <b class="ui">Reset</b>.</li>
+        <li>A command that saves a file, such as a screenshot, still asks you where to put it.</li>
+        <li><b class="ui">Clear Conversation</b> in the <b class="ui">More</b> menu starts over.</li>
+      </ul>
+      <div class="note"><p>It is a small language model and it can be wrong. Check answers that matter, above all about colour and material.</p></div>
+    </section>
+
+    <section class="chapter" id="export" aria-labelledby="export-title">
+      <h2 id="export-title">Export</h2>
+      <p>Nothing is written outside the project until you ask for it. The commands are in <b class="ui">File › Export</b>; <b class="ui">Record Video</b> is above the viewport.</p>
+      <div class="table"><table>
+        <thead><tr><th>Command</th><th>Files</th><th>What you get</th></tr></thead>
+        <tbody>
+          <tr><th><b class="ui">Export Scene…</b></th><td>usdc, usda, usdz</td><td>The whole scene with its bodies, joints and values, for other USD programs.</td></tr>
+          <tr><th><b class="ui">Export Splats…</b></th><td>spz, ply</td><td>The Gaussians, for splat viewers.</td></tr>
+          <tr><th><b class="ui">Export Mesh…</b></th><td>glb, obj, ply, usd</td><td>The mesh of one Object or Part. Select it first.</td></tr>
+          <tr><th><b class="ui">Export Screenshot…</b></th><td>png</td><td>The viewport as you see it.</td></tr>
+          <tr><th><b class="ui">Record Video</b></th><td>mp4</td><td>The viewport as a film. Choose the file, and recording starts; press the button again to finish. With a sensor selected, its picture is saved as a second file.</td></tr>
+          <tr><th><b class="ui">Export Record…</b></th><td>jsonl</td><td>The steps of recorded episodes. It is in the record's menu in <b class="ui">Scenarios &amp; Records</b>.</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section class="chapter" id="shortcuts" aria-labelledby="shortcuts-title">
+      <h2 id="shortcuts-title">Keyboard shortcuts</h2>
+      <p><b class="ui">Help › Keyboard Shortcuts</b> (<kbd>F1</kbd>) lists every key and mouse gesture. These are the keys you will use most; the mouse is in <a href="#viewport-navigation">Move the camera</a>.</p>
+      <div class="table"><table>
+        <thead><tr><th>Command</th><th>macOS</th><th>Windows</th></tr></thead>
+        <tbody>
+          <tr data-command="palette.open"><td><b class="ui">Command Palette</b></td><td><kbd>⌘K</kbd></td><td><kbd>Ctrl+K</kbd></td></tr>
+          <tr data-command="entity.find"><td><b class="ui">Find Entity…</b></td><td><kbd>⌘F</kbd></td><td><kbd>Ctrl+F</kbd></td></tr>
+          <tr data-command="assistant.toggle"><td><b class="ui">Ask the scene</b></td><td><kbd>⌘I</kbd></td><td><kbd>Ctrl+I</kbd></td></tr>
+          <tr data-command="stage.primary"><td>The main command of the stage</td><td><kbd>⌘↵</kbd></td><td><kbd>Ctrl+Enter</kbd></td></tr>
+          <tr data-command="run.cancel"><td><b class="ui">Cancel Run</b></td><td><kbd>⌘.</kbd></td><td><kbd>Ctrl+.</kbd></td></tr>
+          <tr data-command="tier.reconstruction"><td><b class="ui">Go to Reconstruction</b></td><td><kbd>⌘⇧1</kbd></td><td><kbd>Ctrl+Shift+1</kbd></td></tr>
+          <tr data-command="tier.simulation"><td><b class="ui">Go to Simulation</b></td><td><kbd>⌘⇧2</kbd></td><td><kbd>Ctrl+Shift+2</kbd></td></tr>
+          <tr data-command="stage.go:1"><td>The first stage; 2, 3 and 4 open the others</td><td><kbd>⌘1</kbd></td><td><kbd>Ctrl+1</kbd></td></tr>
+          <tr data-command="project.new"><td><b class="ui">New Project</b></td><td><kbd>⌘N</kbd></td><td><kbd>Ctrl+N</kbd></td></tr>
+          <tr data-command="project.open"><td><b class="ui">Open Project…</b></td><td><kbd>⌘O</kbd></td><td><kbd>Ctrl+O</kbd></td></tr>
+          <tr data-command="project.save"><td><b class="ui">Save</b></td><td><kbd>⌘S</kbd></td><td><kbd>Ctrl+S</kbd></td></tr>
+          <tr data-command="project.save-as"><td><b class="ui">Save As…</b></td><td><kbd>⌘⇧S</kbd></td><td><kbd>Ctrl+Shift+S</kbd></td></tr>
+          <tr data-command="edit.undo"><td><b class="ui">Undo</b></td><td><kbd>⌘Z</kbd></td><td><kbd>Ctrl+Z</kbd></td></tr>
+          <tr data-command="edit.redo"><td><b class="ui">Redo</b></td><td><kbd>⌘⇧Z</kbd></td><td><kbd>Ctrl+Shift+Z</kbd></td></tr>
+          <tr data-command="entity.rename"><td><b class="ui">Rename</b></td><td><kbd>F2</kbd></td><td><kbd>F2</kbd></td></tr>
+          <tr data-command="entity.move-to"><td><b class="ui">Move To…</b></td><td><kbd>⌘⇧M</kbd></td><td><kbd>Ctrl+Shift+M</kbd></td></tr>
+          <tr data-command="entity.toggle-visibility"><td><b class="ui">Hide</b> or <b class="ui">Show</b></td><td><kbd>H</kbd></td><td><kbd>H</kbd></td></tr>
+          <tr data-command="edit.delete"><td><b class="ui">Remove</b></td><td><kbd>⌫</kbd></td><td><kbd>Del</kbd></td></tr>
+          <tr data-command="relation.quick-add"><td><b class="ui">Relate Selected…</b></td><td><kbd>R</kbd></td><td><kbd>R</kbd></td></tr>
+          <tr data-command="selection.all"><td><b class="ui">Select All</b></td><td><kbd>⌘A</kbd></td><td><kbd>Ctrl+A</kbd></td></tr>
+          <tr data-command="region.next"><td><b class="ui">Focus Next Area</b></td><td><kbd>F6</kbd></td><td><kbd>F6</kbd></td></tr>
+          <tr data-command="pane.toggle:left"><td><b class="ui">Toggle Scene</b></td><td><kbd>⌘B</kbd></td><td><kbd>Ctrl+B</kbd></td></tr>
+          <tr data-command="pane.toggle:right"><td><b class="ui">Toggle Properties</b></td><td><kbd>⌘⌥B</kbd></td><td><kbd>Ctrl+Alt+B</kbd></td></tr>
+          <tr data-command="pane.toggle:workspace"><td><b class="ui">Toggle Stage View</b></td><td><kbd>⌘⇧J</kbd></td><td><kbd>Ctrl+Shift+J</kbd></td></tr>
+          <tr data-command="view.maximize-viewport"><td><b class="ui">Maximize Viewport</b></td><td><kbd>⌘⇧F</kbd></td><td><kbd>Ctrl+Shift+F</kbd></td></tr>
+          <tr data-command="dialog.toggle:progress"><td><b class="ui">Toggle Progress</b></td><td><kbd>⌘J</kbd></td><td><kbd>Ctrl+J</kbd></td></tr>
+          <tr data-command="dialog.toggle:log"><td><b class="ui">Toggle Log</b></td><td><kbd>⌘⌥J</kbd></td><td><kbd>Ctrl+Alt+J</kbd></td></tr>
+          <tr data-command="surface.preferences"><td><b class="ui">Preferences</b></td><td><kbd>⌘,</kbd></td><td><kbd>Ctrl+,</kbd></td></tr>
+          <tr data-command="surface.shortcuts"><td><b class="ui">Keyboard Shortcuts</b></td><td><kbd>F1</kbd></td><td><kbd>F1</kbd></td></tr>
+          <tr data-command="viewport.frame"><td><b class="ui">Frame Selection</b></td><td><kbd>F</kbd></td><td><kbd>F</kbd></td></tr>
+          <tr data-command="viewport.frame-all"><td><b class="ui">Frame All</b></td><td><kbd>Home</kbd></td><td><kbd>Home</kbd></td></tr>
+          <tr data-command="viewport.turntable"><td><b class="ui">Turntable</b></td><td><kbd>T</kbd></td><td><kbd>T</kbd></td></tr>
+          <tr data-command="transport.toggle-play"><td><b class="ui">Play</b> or <b class="ui">Pause</b></td><td><kbd>Space</kbd></td><td><kbd>Space</kbd></td></tr>
+          <tr data-command="transport.step"><td><b class="ui">Step</b></td><td><kbd>.</kbd></td><td><kbd>.</kbd></td></tr>
+          <tr data-command="transport.reset"><td><b class="ui">Reset</b></td><td><kbd>⇧Space</kbd></td><td><kbd>Shift+Space</kbd></td></tr>
+          <tr data-command="sim.move-to-point"><td><b class="ui">Move To Point…</b></td><td><kbd>M</kbd></td><td><kbd>M</kbd></td></tr>
+        </tbody>
+      </table></div>
+      <p>The last seven work while the pointer or the focus is in the viewport.</p>
+    </section>
+
+    <section class="chapter" id="preferences" aria-labelledby="preferences-title">
+      <h2 id="preferences-title">Preferences and Diagnostics</h2>
+      <h3 id="preferences-list">Preferences</h3>
+      <p>What you set in <b class="ui">File › Preferences</b> (<kbd>⌘,</kbd> / <kbd>Ctrl+,</kbd>) applies to every project.</p>
+      <div class="table"><table>
+        <thead><tr><th>Preference</th><th>What it does</th></tr></thead>
+        <tbody>
+          <tr><th><b class="ui">Theme</b>, <b class="ui">Density</b></th><td><b class="ui">Dark</b> or <b class="ui">Light</b>, and <b class="ui">Comfortable</b> or <b class="ui">Compact</b> rows.</td></tr>
+          <tr><th><b class="ui">Navigation Profile</b></th><td>Which mouse buttons <a href="#viewport-navigation">move the camera</a>: <b class="ui">PhaseTransition</b> or <b class="ui">Isaac-compatible</b>. The keys are the same in both.</td></tr>
+          <tr><th><b class="ui">System Notifications</b></th><td>Tells you when a long run ends while the window is in the background.</td></tr>
+          <tr><th><b class="ui">Performance HUD</b></th><td>Shows the CPU time, the frame rate and the scene's quality over the viewport.</td></tr>
+          <tr><th><b class="ui">Cache Disk Budget</b></th><td>How much disk space the stored results may use. 20 GB at first.</td></tr>
+          <tr><th><b class="ui">Sensor View Rate</b></th><td>How often the picture of the selected sensor is drawn, 1 to 10 times a second.</td></tr>
+        </tbody>
+      </table></div>
+      <h3 id="diagnostics">Diagnostics</h3>
+      <p><b class="ui">Help › Diagnostics</b> shows the version, the engine and the size of the cache. <b class="ui">Clean Cache…</b> frees disk space; stages then do their steps again the next time they run.</p>
+      <h3 id="report-a-problem">Report a problem</h3>
+      <p><b class="ui">Help › Report a Problem…</b> copies a support report and opens the issue page on GitHub. Paste the report and say what you did. Issues are public, so read the report before you send it.</p>
+    </section>
+
+    <section class="chapter" id="troubleshooting" aria-labelledby="troubleshooting-title">
+      <h2 id="troubleshooting-title">Troubleshooting</h2>
+      <p>When a run fails, <b class="ui">Issues</b> at the right says what happened, why, and what to do. <b class="ui">Show Log</b> has the details.</p>
+      <figure class="shot shot--panel">
+        <img src="assets/img/manual/failure.webp" alt="Issues after a failed run: What, Pose Solve failed; Why, the pose model has no registered images; How, run Reconstruction again" width="522" height="494" loading="lazy" decoding="async">
+      </figure>
+      <h3 id="trouble-start">The app and its models</h3>
+      <div class="table"><table>
+        <thead><tr><th>What you see</th><th>What to do</th></tr></thead>
+        <tbody>
+          <tr><th>“The viewport could not start the GPU”</th><td>Install the newest graphics driver, then start the app again. On Windows the GPU needs Vulkan 1.3.</td></tr>
+          <tr><th>“The engine did not load”</th><td>Install PhaseTransition again.</td></tr>
+          <tr><th>“The Assistant needs the relation model”, or <b class="ui">Infer Relations</b> needs setup</th><td>Add <a href="#ai-model">the AI model</a>, then choose <b class="ui">Check Again</b> in the <b class="ui">Issues</b> of <b class="ui">Relation Graph</b>.</td></tr>
+          <tr><th>“This project was saved by a newer version of PhaseTransition”</th><td><a href="#update">Update</a> the app.</td></tr>
+          <tr><th>“The project file is damaged or incomplete”</th><td>It was not fully saved or copied. Copy it again from where it came from, or open another copy.</td></tr>
+          <tr><th>The disk is filling up</th><td><b class="ui">Clean Cache…</b> in <a href="#diagnostics">Diagnostics</a>, or a smaller <b class="ui">Cache Disk Budget</b>.</td></tr>
+        </tbody>
+      </table></div>
+      <h3 id="trouble-reconstruction">Reconstruction and objects</h3>
+      <div class="table"><table>
+        <thead><tr><th>What you see</th><th>What to do</th></tr></thead>
+        <tbody>
+          <tr><th>The stage's main button is off</th><td>Rest the pointer on it: it says why. Usually the result is up to date or an earlier stage comes first.</td></tr>
+          <tr><th>Few <b class="ui">Registered Views</b></th><td>The pictures overlap too little or are blurred. Record again, slower. See <a href="#capture-tips">Recording a good video</a>.</td></tr>
+          <tr><th>The scene looks foggy or full of specks</th><td>Turn on <b class="ui">Clean Floaters</b> or crop the scene, then <b class="ui">Reconstruct</b> again. Places seen from only one side stay poor.</td></tr>
+          <tr><th>“ran out of GPU memory”</th><td>Close other apps that use the GPU, or keep less with <b class="ui">Crop › Keep Inside</b>.</td></tr>
+          <tr><th>An Object was not found</th><td>Try another word for it, or point at it with <a href="#prompt-points">Add Prompt Point</a>.</td></tr>
+          <tr><th>Two things are one Object, or one thing is two</th><td><b class="ui">Split…</b> or <b class="ui">Merge</b> in the <a href="#scene-graph">Scene Graph</a>.</td></tr>
+        </tbody>
+      </table></div>
+      <h3 id="trouble-simulation">Simulation</h3>
+      <div class="table"><table>
+        <thead><tr><th>What you see</th><th>What to do</th></tr></thead>
+        <tbody>
+          <tr><th><b class="ui">Play</b> is off</th><td>Open <b class="ui">Issues</b> in <b class="ui">Physics</b> and fix the blockers with <b class="ui">Go To</b>.</td></tr>
+          <tr><th>“Play needs the real scale”</th><td><a href="#set-scale">Set the scale</a>, then press <b class="ui">Play</b> again.</td></tr>
+          <tr><th>Nothing moves after <b class="ui">Play</b></th><td>Bodies start at rest. <a href="#push-and-move">Push something</a>.</td></tr>
+          <tr><th>Things fall through the floor</th><td>Set <b class="ui">Environment</b> in <b class="ui">Structure</b> to <b class="ui">Surface from Points</b> and run it again.</td></tr>
+          <tr><th>A body cannot be moved</th><td>It is static, too heavy, or held by a joint. The message says which.</td></tr>
+          <tr><th>“moved more than 100 m in one step”</th><td>Two colliders overlap badly. <b class="ui">Reset</b>, then look at the body's collider in <b class="ui">Physics</b> mode. Making large furniture <b class="ui">Static</b> often helps.</td></tr>
+          <tr><th>“Reset the simulation to change values.”</th><td>The simulation has started. Press <b class="ui">Reset</b>, then edit.</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section class="chapter" id="limits" aria-labelledby="limits-title">
+      <h2 id="limits-title">Limits and planned features</h2>
+      <ul>
+        <li>The simulation is not yet stable in every scene. Tightly packed or overlapping objects can jump when they are woken.</li>
+        <li>Pictures are used at 800 px on their long side, so very fine detail is lost.</li>
+        <li>One video or photo folder per project. Two recordings cannot be joined.</li>
+        <li>Estimated masses, materials and relations are guesses. Check the ones your result depends on.</li>
+        <li>The pictures of depth and lidar sensors cannot be exported as data.</li>
+        <li>Soft bodies, cloth and fluids are not simulated.</li>
+        <li>Keyboard shortcuts cannot be changed.</li>
+        <li>The Assistant understands English only.</li>
+      </ul>
+      <p><b class="ui">Help › Planned Features</b> lists what is being considered. Those features have no buttons in the app yet.</p>
+      <p>PhaseTransition is free for non-commercial use. See the <a href="legal/EULA.txt">license</a> and the <a href="legal/NOTICE.txt">third-party notices</a>.</p>
+    </section>
+  </main>
+</div>
+
+<footer class="footer">
+  <div class="footer__inner">
+    <div class="footer__about">
+      <span>PhaseTransition · 2026</span>
+      <a href="https://github.com/chanchoen/PhaseTransition/issues">Report a problem on GitHub</a>
+    </div>
+    <a href="#top">Back to top ↑</a>
+  </div>
+</footer>
+
+</body>
+</html>

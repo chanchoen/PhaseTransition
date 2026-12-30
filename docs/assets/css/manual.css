@@ -1,0 +1,101 @@
+/* The user manual (manual.html): a fixed list of sections beside one long page. Colours, fonts and buttons come from site.css. */
+
+.manual {
+  max-width: var(--page-width);
+  margin: 0 auto; padding: 0 var(--gutter) 96px;
+  display: grid; grid-template-columns: 216px minmax(0, 760px); justify-content: space-between; gap: 48px;
+}
+
+.toc {
+  position: sticky; top: var(--nav-h); align-self: start;
+  max-height: calc(100vh - var(--nav-h)); overflow-y: auto; overscroll-behavior: contain;
+  margin-left: -12px; padding: 32px 0; font-size: 14px; line-height: 20px; scrollbar-width: thin;
+}
+.toc summary { display: none; }
+.toc h2 { margin: 20px 0 6px; padding-left: 12px; font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0; color: var(--text-3); }
+.toc h2:first-of-type { margin-top: 0; }
+.toc ul { margin: 0; padding: 0; list-style: none; }
+.toc a { display: block; padding: 4px 12px; border-radius: var(--radius-sm); color: var(--text-2); }
+.toc a:hover { background: var(--raised); color: var(--text-1); text-decoration: none; }
+.toc a[aria-current="true"] { box-shadow: inset 2px 0 0 var(--accent); border-radius: 0; color: var(--text-1); }
+
+.manual__body { min-width: 0; padding-top: 40px; }
+.manual__body h1 { font-size: 36px; line-height: 44px; letter-spacing: -0.02em; }
+.manual__lead { margin-top: 12px; font-size: 18px; line-height: 28px; color: var(--text-2); }
+.manual__version { margin-top: 12px; font-size: 14px; color: var(--text-3); }
+
+.chapter { margin-top: 72px; }
+.chapter > h2 { padding-top: 24px; border-top: 1px solid var(--border-subtle); font-size: 26px; line-height: 34px; }
+.chapter h3 { margin-top: 36px; font-size: 18px; line-height: 26px; }
+.chapter p, .chapter ul, .chapter ol { margin: 12px 0 0; }
+.chapter ul, .chapter ol { padding-left: 24px; }
+.chapter li + li { margin-top: 6px; }
+.chapter li > ul { margin-top: 6px; }
+.chapter li::marker { color: var(--text-3); }
+
+.ui { font-weight: 600; color: var(--text-1); }
+kbd {
+  display: inline-block; padding: 0 6px; border: 1px solid var(--border); border-radius: 4px;
+  background: var(--raised); font: 500 13px/20px var(--font-sans); white-space: nowrap;
+}
+
+.gesture { white-space: nowrap; }
+
+.table { margin-top: 16px; overflow-x: auto; border: 1px solid var(--border-subtle); border-radius: var(--radius-md); }
+.table table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 21px; }
+.table th, .table td { padding: 9px 14px; text-align: left; vertical-align: top; }
+.table thead th { background: var(--panel); font-weight: 600; color: var(--text-2); white-space: nowrap; }
+.table tbody tr { border-top: 1px solid var(--border-subtle); }
+.table tbody th { font-weight: 500; }
+.table th:first-child:nth-last-child(2) { width: 28%; }
+#troubleshooting .table th:first-child { width: 40%; }
+
+.note { margin-top: 16px; padding: 12px 16px; border: 1px solid var(--border-subtle); border-radius: var(--radius-md); background: var(--panel); font-size: 15px; line-height: 23px; }
+.note p { margin: 0; }
+.note p + p { margin-top: 8px; }
+
+.shot { margin: 20px 0 0; }
+.shot img { width: auto; height: auto; max-width: 100%; border: 1px solid var(--border-subtle); border-radius: var(--radius-md); }
+.shot--half img { max-width: min(100%, 420px); }
+.shot--panel img { max-width: min(100%, 300px); }
+.shot figcaption { margin-top: 8px; font-size: 14px; line-height: 20px; color: var(--text-3); }
+.shot__frame { position: relative; }
+.shot__mark {
+  position: absolute; transform: translate(-50%, -50%);
+  display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%;
+  background: var(--ember-400); color: var(--ember-950); font: 700 13px/1 var(--font-sans);
+  box-shadow: 0 0 0 2px #0B0C0E;
+}
+
+.stages { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 20px; }
+.stages > div { padding: 16px; border: 1px solid var(--border-subtle); border-radius: var(--radius-md); background: var(--panel); }
+.stages h3 { margin: 0; font-size: 15px; line-height: 22px; }
+.stages ol { font-size: 14px; line-height: 21px; }
+
+@media (max-width: 960px) {
+  .manual { display: block; }
+  .toc { position: static; max-height: none; margin: 24px 0 0; padding: 0; border: 1px solid var(--border-subtle); border-radius: var(--radius-md); background: var(--panel); }
+  .toc summary { display: flex; align-items: center; justify-content: space-between; padding: 12px 18px 12px 16px; font-weight: 600; cursor: pointer; list-style: none; }
+  .toc summary::-webkit-details-marker { display: none; }
+  .toc summary::after {
+    content: ""; width: 7px; height: 7px; margin-top: -4px;
+    border: solid var(--text-2); border-width: 0 1.5px 1.5px 0; transform: rotate(45deg);
+  }
+  .toc[open] summary::after { margin-top: 4px; transform: rotate(-135deg); }
+  .toc nav { padding: 4px 4px 16px; }
+  .toc a { padding: 8px 12px; }
+}
+
+@media (max-width: 600px) {
+  .manual__body h1 { font-size: 30px; line-height: 38px; }
+  .chapter { margin-top: 56px; }
+  .stages { grid-template-columns: minmax(0, 1fr); }
+  .table th, .table td { padding: 8px 10px; }
+  .table thead th, .gesture { white-space: normal; }
+  .shot__mark { width: 18px; height: 18px; font-size: 11px; }
+}
+
+@media print {
+  .nav, .toc, .footer, .skip { display: none; }
+  .manual { display: block; }
+}

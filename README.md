@@ -22,7 +22,7 @@
 
 ## Performance
 
-185 photos of the [Mip-NeRF 360](https://jonbarron.info/mipnerf360/) *garden*, from the photos alone, with version 0.3.1 (the development version after the published 0.3.0):
+185 photos of the [Mip-NeRF 360](https://jonbarron.info/mipnerf360/) *garden*, from the photos alone, with version 0.3.1:
 
 | | Pose Solve | Depth Estimation | Gaussian Splatting | PSNR | SSIM | Gaussians |
 |:---|---:|---:|---:|---:|---:|---:|
